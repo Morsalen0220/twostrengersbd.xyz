@@ -93,7 +93,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=4" />
+  <link rel="stylesheet" href="/styles.css?v=5" />
   <link rel="preload" href="/socket.io/socket.io.js" as="script" />
   <!-- ADSENSE_HEAD -->
 </head>
@@ -183,8 +183,14 @@
         </p>
       </div>
 
-      <!-- Optional Ad Slot -->
-      <!-- AD_SLOT_1 -->
+      <!-- Shared High-CPM Adsterra Native Banner (smartly moves between Home, Setup & Chat bottom) -->
+      <div id="homeNativeAdMount" class="native-ad-mount">
+        <div id="sharedNativeAd" class="native-ad-card" aria-label="Sponsored">
+          <span class="ad-label">Sponsored</span>
+          <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/ad7589a62a084f61577174774f7a2a11"></script>
+          <div id="container-ad7589a62a084f61577174774f7a2a11"></div>
+        </div>
+      </div>
 
       <footer class="mini-footer">
         <a href="/about">About</a> ·
@@ -305,11 +311,15 @@
           <polyline points="12 5 19 12 12 19"></polyline>
         </svg>
       </button>
+
+      <!-- Setup Native Banner Mount -->
+      <div id="setupNativeAdMount" class="native-ad-mount setup-ad-mount"></div>
     </div>
   </section>
 
   <!-- VIEW 3: FLOATING PILL CHAT ROOM -->
   <section id="chatView" class="chat-stage hidden">
+    <div class="chat-main-viewport">
     <!-- Floating Pill Header -->
     <header class="chat-top-pill">
       <div class="chat-peer-info">
@@ -412,6 +422,10 @@
         </svg>
       </button>
     </form>
+    </div>
+
+    <!-- Subtle Bottom Native Banner Mount (peeks gently below full-height chat) -->
+    <div id="chatNativeAdMount" class="native-ad-mount chat-ad-mount"></div>
   </section>
 
   <!-- POPUP MODAL: 18+ Confirmation (shown when clicking Start chatting!) -->
@@ -464,6 +478,6 @@
   </div>
 
   <script src="/socket.io/socket.io.js"></script>
-  <script src="/app.js?v=2"></script>
+  <script src="/app.js?v=3"></script>
 </body>
 </html>

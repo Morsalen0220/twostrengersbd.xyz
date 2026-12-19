@@ -591,14 +591,63 @@ body {
 
 /* VIEW 3: FLOATING PILL CHAT ROOM */
 .chat-stage {
-  height: 100dvh;
+  min-height: 100dvh;
   width: 100%;
   max-width: 680px;
   margin: 0 auto;
-  padding: 14px 14px 16px;
+  padding: 12px 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.chat-main-viewport {
+  height: calc(92dvh - 12px);
+  min-height: 460px;
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+
+/* Shared Native Banner Ad Container */
+.native-ad-mount {
+  width: 100%;
+}
+
+.native-ad-mount:empty {
+  display: none;
+}
+
+.native-ad-card {
+  width: 100%;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 8px 12px 10px;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  text-align: center;
+}
+
+.ad-label {
+  display: block;
+  text-align: left;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  opacity: 0.7;
+  margin-bottom: 4px;
+}
+
+.setup-ad-mount {
+  margin-top: 2px;
+}
+
+.chat-ad-mount {
+  margin-top: 2px;
+  opacity: 0.96;
 }
 
 .chat-top-pill {

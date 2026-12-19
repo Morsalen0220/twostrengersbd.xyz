@@ -188,6 +188,10 @@
     landingView: document.getElementById('landingView'),
     setupView: document.getElementById('setupView'),
     chatView: document.getElementById('chatView'),
+    sharedNativeAd: document.getElementById('sharedNativeAd'),
+    homeNativeAdMount: document.getElementById('homeNativeAdMount'),
+    setupNativeAdMount: document.getElementById('setupNativeAdMount'),
+    chatNativeAdMount: document.getElementById('chatNativeAdMount'),
 
     onlineCount: document.getElementById('onlineCount'),
     chatOnlineCount: document.getElementById('chatOnlineCount'),
@@ -312,6 +316,18 @@
     el.chatView.classList.toggle('hidden', screen !== 'chat');
     el.topFloating.classList.toggle('hidden', screen === 'chat');
     el.chatMenuDropdown.classList.add('hidden');
+
+    if (el.sharedNativeAd) {
+      const targetMount =
+        screen === 'chat'
+          ? el.chatNativeAdMount
+          : screen === 'setup'
+            ? el.setupNativeAdMount
+            : el.homeNativeAdMount;
+      if (targetMount && el.sharedNativeAd.parentElement !== targetMount) {
+        targetMount.appendChild(el.sharedNativeAd);
+      }
+    }
   }
 
   function renderTags() {
