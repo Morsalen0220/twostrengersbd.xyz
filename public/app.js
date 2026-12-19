@@ -10,170 +10,175 @@
     en: {
       online: 'online',
       quietZoneMsg: 'You are temporarily in the Quiet Zone due to reports.',
-      eyebrow: '1-on-1 Ephemeral Text Chat · 18+',
-      heroTitle: 'Real conversations with someone new.',
-      heroSubtitle: 'Connect instantly across Bangladesh and worldwide. No signup, no profile, and every chat disappears when you leave.',
-      regionBD: 'Bangladesh',
-      regionGlobal: 'Worldwide',
-      startChatting: 'Start chatting now',
-      rulesNote: 'Must be 18+ to chat. By continuing you agree to our',
-      communityGuidelines: 'Community Guidelines',
-      privacyPolicy: 'Privacy Policy',
-      termsOfUse: 'Terms of Use',
-      feat1Title: 'Zero Friction Pairing',
-      feat1Desc: 'No email, phone number, or registration. Open the page and meet someone new in seconds.',
-      feat2Title: 'Never Stored',
-      feat2Desc: 'Messages exist only during your active session and vanish completely once either side disconnects.',
-      feat3Title: 'Safe & Respectful',
-      feat3Desc: 'Smart safety warnings, instant reporting, and Quiet Zone timeouts keep conversations civil.',
+      heroTitle: 'Meet one random stranger.',
+      heroSub: 'Text only. Zero signup.',
+      strangersOnline: 'strangers online now',
+      startChatting: 'Start chatting',
+      zeroHistory: 'Private & Ephemeral',
+      check1: 'No account needed',
+      check2: 'Temporary chats',
+      check3: 'Auto-deleted on exit',
+      heroFootnote: 'Every chat vanishes as soon as you both leave. Reported sessions may be reviewed for community safety. Ages 18+ only.',
       faqTitle: 'Frequently Asked Questions',
-      faq1Q: 'Is Two Strangers BD free and do I need to sign up?',
-      faq1A: 'Yes, Two Strangers BD is 100% free. No account, email, or phone number is required.',
+      faq1Q: 'Is Two Strangers BD free with no signup?',
+      faq1A: 'Yes, Two Strangers BD is 100% free and requires no account, email, or phone number.',
       faq2Q: 'Are my chat messages saved anywhere?',
-      faq2A: 'No. All messages are temporary and deleted immediately when you leave the chat.',
-      faq3Q: 'Can I chat in Bangla and match with people in Bangladesh or worldwide?',
-      faq3A: 'Yes! Pick Bangladesh or Worldwide right on the home screen, and switch between English and বাংলা anytime.',
-      faq4Q: 'How does safety & reporting work?',
-      faq4A: 'Our filter blocks restricted words with a warning, and you can click Report anytime to disconnect and protect the community.',
-      report: 'Report',
-      next: 'Next',
-      confirmNext: 'Sure?',
-      stop: 'Stop',
-      lookingForStranger: 'Finding someone for you...',
-      searchingSub: 'Matching you with a stranger right now.',
+      faq2A: 'No. Conversations are ephemeral and deleted immediately when either user leaves.',
+      faq3Q: 'Can I match with Bangladesh or Worldwide users?',
+      faq3A: 'Yes! On the setup screen you can choose Worldwide or Only Bangladesh and optionally add shared interest tags.',
+      beforeYouStart: 'Before you start',
+      r1: 'You must be 18 or older to chat here.',
+      r2: 'No harassment, threats, bullying, or hate speech.',
+      r3: 'Keep it clean—no explicit or sexual content.',
+      r4: 'Avoid sharing phone numbers, links, or personal info.',
+      r5: 'No promotions, scams, or spam links.',
+      r6: 'Report rule breakers anytime to keep chats safe.',
+      whoToMeet: 'Who do you want to meet?',
+      regionGlobal: 'Worldwide',
+      regionBD: 'Only Bangladesh',
+      matchInterests: 'Match by interests',
+      matchInterestsSub: 'Meet people who like what you like',
+      addBtn: 'Add',
+      endChat: 'End chat',
+      reportStranger: 'Report stranger',
+      blockStranger: 'Block & skip',
+      saveChat: 'Save chat (.txt)',
+      darkMode: 'Dark mode',
+      lookingForStranger: 'Looking for someone to chat with...',
       cancel: 'Cancel',
       strangerTyping: 'Stranger is typing...',
-      rulesModalTitle: '18+ & Community Guidelines',
-      rulesIntro: 'To keep Two Strangers BD safe and respectful, please agree to these rules:',
-      rule1: '<strong>18+ Only:</strong> You must be at least 18 years old.',
-      rule2: '<strong>Be Respectful:</strong> No harassment, hate speech, or abuse.',
-      rule3: '<strong>No Spam:</strong> No scams, explicit content, or link spamming.',
-      rule4: '<strong>Protect Privacy:</strong> Never share passwords, phone numbers, or personal info.',
-      agreeAndContinue: 'I am 18+ & I Agree',
-      reportModalTitle: 'Report & Disconnect',
+      next: 'Next',
+      confirmNext: 'Sure?',
+      agePopupTitle: 'Confirm you are 18+',
+      ageCheckText: 'I am <strong>18 or older</strong> and agree to the rules,',
+      andWord: 'and',
+      ageError: 'Please check the box to confirm you are 18 or older.',
+      continueToChat: 'Start chatting',
+      reportModalTitle: 'Report stranger',
       reportDesc: 'Select a reason. This will immediately end your current chat.',
-      reasonHarassment: 'Harassment or Hate Speech',
-      reasonNSFW: 'Inappropriate / Sexual Content',
-      reasonSpam: 'Spam or Scam Links',
-      reasonUnderage: 'Underage User',
-      submitReport: 'Report & Leave',
-      statusSearching: 'Searching for a stranger...',
-      statusConnected: 'Connected with a Stranger',
+      reasonHarassment: 'Harassment or hate speech',
+      reasonNSFW: 'Sexual / explicit content',
+      reasonSpam: 'Spam or scam links',
+      reasonUnderage: 'Underage user',
+      submitReport: 'Report & leave',
+      statusSearching: 'Looking for a stranger...',
+      statusConnected: 'Chatting with a stranger',
       statusDisconnected: 'Stranger disconnected',
-      matchedNotice: 'You are now chatting with a random stranger. Say hi!',
-      matchedShared: 'Shared topics:',
+      matchedNotice: 'Connected with a random stranger. Say hi!',
+      matchedShared: 'Shared interests:',
       strangerLeft: 'Stranger has disconnected.',
       reportSent: 'Report submitted. You have been disconnected.',
       warnRateLimit: 'You are sending messages too fast. Please slow down.',
-      warnProfanity: 'Warning: Your message was not sent because it contains restricted words. Please keep the chat respectful.',
-      findNewStranger: 'Find New Stranger',
-      inputPlaceholder: 'Write a message...',
-      inputPlaceholderOff: 'Chat ended. Click Next to meet someone new.'
+      warnProfanity: 'Warning: Your message was not sent because it contains restricted words.',
+      findNewStranger: 'Find new stranger',
+      inputPlaceholder: 'Type a message',
+      inputPlaceholderOff: 'Chat ended. Click Next to find someone new.'
     },
     bn: {
       online: 'অনলাইন',
       quietZoneMsg: 'রিপোর্টের কারণে আপনি সাময়িকভাবে Quiet Zone-এ আছেন।',
-      eyebrow: '১-অন-১ বেনামী টেক্সট চ্যাট · ১৮+',
-      heroTitle: 'নতুন কারো সাথে প্রাণবন্ত আড্ডা দিন।',
-      heroSubtitle: 'বাংলাদেশ ও বিশ্বব্যাপী তাৎক্ষণিকভাবে যুক্ত হোন। কোনো সাইন-আপ নেই, কোনো হিস্ট্রি সেভ হয় না।',
-      regionBD: 'বাংলাদেশ',
-      regionGlobal: 'বিশ্বব্যাপী',
-      startChatting: 'এখনই চ্যাট শুরু করুন',
-      rulesNote: 'ব্যবহার করতে বয়স ১৮+ হতে হবে। চালিয়ে যাওয়ার মাধ্যমে আপনি মানছেন আমাদের',
-      communityGuidelines: 'কমিউনিটি গাইডলাইন',
-      privacyPolicy: 'প্রাইভেসি পলিসি',
-      termsOfUse: 'ব্যবহারের শর্তাবলী',
-      feat1Title: 'তাৎক্ষণিক ম্যাচিং',
-      feat1Desc: 'কোনো ইমেইল, ফোন নম্বর বা রেজিস্ট্রেশন ছাড়াই কয়েক সেকেন্ডে নতুন কারো সাথে যুক্ত হোন।',
-      feat2Title: 'কখনো সেভ হয় না',
-      feat2Desc: 'চ্যাট শেষ হলেই সব মেসেজ স্থায়ীভাবে মুছে যায়—কোনো ডেটাবেসে রাখা হয় না।',
-      feat3Title: 'নিরাপদ ও মডারেটেড',
-      feat3Desc: 'স্মার্ট ওয়ার্নিং ফিল্টার, তাৎক্ষণিক রিপোর্ট ও Quiet Zone ব্যবস্থা পরিবেশ নিরাপদ রাখে।',
+      heroTitle: 'একজন অপরিচিত মানুষের সাথে কথা বলুন।',
+      heroSub: 'শুধুমাত্র টেক্সট। কোনো সাইন-আপ নেই।',
+      strangersOnline: 'জন এখন অনলাইনে আছেন',
+      startChatting: 'চ্যাট শুরু করুন',
+      zeroHistory: 'প্রাইভেট ও ইফেমেরাল',
+      check1: 'কোনো অ্যাকাউন্ট লাগে না',
+      check2: 'সাময়িক চ্যাট',
+      check3: 'বের হলেই মুছে যায়',
+      heroFootnote: 'দুজন চ্যাট ছেড়ে বের হলেই সব মেসেজ মুছে যায়। নিরাপত্তার জন্য রিপোর্ট করা চ্যাট পর্যালোচনা করা হতে পারে। শুধুমাত্র ১৮+।',
       faqTitle: 'সাধারণ জিজ্ঞাসা (FAQ)',
       faq1Q: 'Two Strangers BD কি ফ্রি এবং সাইন-আপ লাগে?',
-      faq1A: 'হ্যাঁ, এটি ১০০% ফ্রি। কোনো অ্যাকাউন্ট, ইমেইল বা ফোন নম্বর লাগে না।',
-      faq2Q: 'আমার মেসেজ কি কোথাও সেভ থাকে?',
-      faq2A: 'না। চ্যাট শেষ হলেই সব মেসেজ সাথে সাথে মুছে যায়।',
-      faq3Q: 'বাংলায় এবং বাংলাদেশ বা বিশ্বব্যাপী চ্যাট করা যাবে?',
-      faq3A: 'হ্যাঁ! হোমপেজ থেকেই বাংলাদেশ বা বিশ্বব্যাপী সিলেক্ট করতে এবং বাংলা/ইংরেজি ভাষা বদলাতে পারবেন।',
-      faq4Q: 'নিরাপত্তা ও রিপোর্ট সিস্টেম কীভাবে কাজ করে?',
-      faq4A: 'আপত্তিকর শব্দে ওয়ার্নিং দিয়ে মেসেজ ব্লক করা হয় এবং যেকোনো সময় Report বাটনে ক্লিক করে চ্যাট বন্ধ করা যায়।',
-      report: 'রিপোর্ট',
-      next: 'পরবর্তী',
-      confirmNext: 'নিশ্চিত?',
-      stop: 'বন্ধ',
-      lookingForStranger: 'আপনার জন্য কাউকে খোঁজা হচ্ছে...',
-      searchingSub: 'অপেক্ষা করুন, খুব শীঘ্রই সংযোগ হচ্ছে।',
+      faq1A: 'হ্যাঁ, এটি ১০০% ফ্রি এবং কোনো অ্যাকাউন্ট, ইমেইল বা ফোন নম্বর লাগে না।',
+      faq2Q: 'আমার চ্যাটের মেসেজ কি কোথাও সেভ থাকে?',
+      faq2A: 'না। যে কেউ চ্যাট ছাড়লেই মেসেজ সাথে সাথে মুছে যায়।',
+      faq3Q: 'বাংলাদেশ বা বিশ্বব্যাপী ম্যাচ করা যাবে?',
+      faq3A: 'হ্যাঁ! সেটআপ স্ক্রিন থেকে Worldwide বা Only Bangladesh এবং পছন্দের টপিক বেছে নিতে পারবেন।',
+      beforeYouStart: 'শুরু করার আগে',
+      r1: 'এখানে চ্যাট করতে আপনার বয়স ১৮ বা তার বেশি হতে হবে।',
+      r2: 'কোনো হয়রানি, হুমকি বা গালিগালাজ করা যাবে না।',
+      r3: 'শালীন থাকুন—কোনো অশ্লীল কনটেন্ট দেবেন না।',
+      r4: 'ফোন নম্বর, লিংক বা ব্যক্তিগত তথ্য শেয়ার করা থেকে বিরত থাকুন।',
+      r5: 'কোনো প্রমোশন, স্ক্যাম বা স্প্যাম লিংক নিষিদ্ধ।',
+      r6: 'নিয়ম ভাঙলে যেকোনো সময় রিপোর্ট করুন।',
+      whoToMeet: 'কার সাথে কথা বলতে চান?',
+      regionGlobal: 'Worldwide',
+      regionBD: 'Only Bangladesh',
+      matchInterests: 'পছন্দের টপিকে ম্যাচ করুন',
+      matchInterestsSub: 'একই আগ্রহের মানুষের সাথে কথা বলুন',
+      addBtn: 'যোগ করুন',
+      endChat: 'চ্যাট শেষ করুন',
+      reportStranger: 'রিপোর্ট করুন',
+      blockStranger: 'ব্লক ও স্কিপ',
+      saveChat: 'চ্যাট সেভ করুন (.txt)',
+      darkMode: 'ডার্ক মোড',
+      lookingForStranger: 'কথা বলার জন্য কাউকে খোঁজা হচ্ছে...',
       cancel: 'বাতিল',
       strangerTyping: 'অপরিচিত ব্যক্তি টাইপ করছেন...',
-      rulesModalTitle: '১৮+ এবং কমিউনিটি গাইডলাইন',
-      rulesIntro: 'Two Strangers BD সবার জন্য নিরাপদ রাখতে নিচের নিয়মগুলো মেনে চলুন:',
-      rule1: '<strong>শুধুমাত্র ১৮+:</strong> আপনার বয়স কমপক্ষে ১৮ বছর হতে হবে।',
-      rule2: '<strong>সম্মানজনক আচরণ:</strong> কোনো হয়রানি বা গালিগালাজ করা যাবে না।',
-      rule3: '<strong>স্প্যাম নিষিদ্ধ:</strong> স্ক্যাম, অশ্লীল কনটেন্ট বা স্প্যাম লিংক নিষিদ্ধ।',
-      rule4: '<strong>গোপনীয়তা রক্ষা:</strong> কখনো পাসওয়ার্ড, ফোন নম্বর বা ব্যক্তিগত তথ্য দেবেন না।',
-      agreeAndContinue: 'আমার বয়স ১৮+ এবং আমি সম্মত',
-      reportModalTitle: 'রিপোর্ট করুন এবং বিচ্ছিন্ন হোন',
-      reportDesc: 'রিপোর্টের কারণ নির্বাচন করুন। এতে বর্তমান চ্যাট সাথে সাথে বন্ধ হবে।',
+      next: 'পরবর্তী',
+      confirmNext: 'নিশ্চিত?',
+      agePopupTitle: 'আপনার বয়স ১৮+ নিশ্চিত করুন',
+      ageCheckText: 'আমার বয়স <strong>১৮ বা তার বেশি</strong> এবং আমি নিয়মাবলী,',
+      andWord: 'এবং',
+      ageError: 'বয়স ১৮+ নিশ্চিত করতে অনুগ্রহ করে বক্সে টিক দিন।',
+      continueToChat: 'চ্যাট শুরু করুন',
+      reportModalTitle: 'রিপোর্ট করুন',
+      reportDesc: 'কারণ নির্বাচন করুন। এতে বর্তমান চ্যাটটি সাথে সাথে বন্ধ হয়ে যাবে।',
       reasonHarassment: 'হয়রানি বা অশালীন ভাষা',
       reasonNSFW: 'অশ্লীল / অনুপযুক্ত কনটেন্ট',
       reasonSpam: 'স্প্যাম বা স্ক্যাম লিংক',
       reasonUnderage: 'অপ্রাপ্তবয়স্ক ব্যবহারকারী',
       submitReport: 'রিপোর্ট ও বিদায়',
       statusSearching: 'অপরিচিত কাউকে খোঁজা হচ্ছে...',
-      statusConnected: 'অপরিচিত ব্যক্তির সাথে যুক্ত',
+      statusConnected: 'অপরিচিত ব্যক্তির সাথে চ্যাট চলছে',
       statusDisconnected: 'সংযোগ বিচ্ছিন্ন হয়েছে',
       matchedNotice: 'একজন অপরিচিত ব্যক্তির সাথে সংযোগ হয়েছে। হ্যালো বলুন!',
       matchedShared: 'কমন টপিক:',
       strangerLeft: 'অপরিচিত ব্যক্তি চ্যাট ছেড়ে চলে গেছেন।',
       reportSent: 'রিপোর্ট জমা হয়েছে এবং চ্যাট বিচ্ছিন্ন করা হয়েছে।',
       warnRateLimit: 'আপনি খুব দ্রুত মেসেজ পাঠাচ্ছেন। একটু ধীরে লিখুন।',
-      warnProfanity: 'সতর্কবার্তা: আপত্তিকর শব্দ থাকায় আপনার মেসেজটি পাঠানো হয়নি। অনুগ্রহ করে শালীন ভাষা ব্যবহার করুন।',
+      warnProfanity: 'সতর্কবার্তা: আপত্তিকর শব্দ থাকায় আপনার মেসেজটি পাঠানো হয়নি।',
       findNewStranger: 'নতুন কাউকে খুঁজুন',
-      inputPlaceholder: 'মেসেজ লিখুন...',
-      inputPlaceholderOff: 'চ্যাট শেষ। নতুন কাউকে খুঁজতে "পরবর্তী" ক্লিক করুন।'
+      inputPlaceholder: 'মেসেজ লিখুন',
+      inputPlaceholderOff: 'চ্যাট শেষ। নতুন কাউকে খুঁজতে Next চাপুন।'
     }
   };
 
   const ICEBREAKERS = {
     en: [
       'Hey! How is your day going?',
-      'Tea or coffee — which team are you on?',
-      'What movie or series would you recommend?',
+      'Tea or coffee — which side are you on?',
+      'What movie or series did you enjoy lately?',
       'Night owl or early bird?',
-      'What song is on repeat for you lately?'
+      'What song is stuck in your head right now?'
     ],
     bn: [
       'হ্যালো! দিনকাল কেমন যাচ্ছে?',
       'চা নাকি কফি — কোনটা বেশি পছন্দ?',
-      'সম্প্রতি দেখা সবচেয়ে ভালো মুভি বা সিরিজ কোনটা?',
+      'সম্প্রতি দেখা সবচেয়ে ভালো মুভি কোনটা?',
       'রাত জাগা মানুষ নাকি সকালের পাখি?',
-      'বৃষ্টির দিনে খিচুড়ি নাকি ঝালমুড়ি?'
+      'বৃষ্টির দিনে খিচুড়ি নাকি ঝালমুড়ি?'
     ]
   };
 
   let lang = localStorage.getItem('tsbd_lang') || 'en';
   let theme = localStorage.getItem('tsbd_theme') || 'light';
   let soundEnabled = localStorage.getItem('tsbd_sound') !== 'false';
-  let rulesAccepted = localStorage.getItem('tsbd_rules_v1') === 'true';
+  let ageVerified = sessionStorage.getItem('tsbd_age_ok') === 'true';
 
-  let selectedRegion = 'bd';
+  let selectedRegion = 'global';
   let interests = [];
-  let chatState = 'lobby';
+  let chatState = 'lobby'; // 'lobby' | 'setup' | 'searching' | 'connected' | 'disconnected'
+  let sessionLog = [];
   let skipConfirmPending = false;
   let skipConfirmTimeout = null;
   let typingTimeout = null;
   let isCurrentlyTyping = false;
   let quietCountdownInterval = null;
-  let pendingStartAfterRules = false;
 
   const el = {
-    brandHome: document.getElementById('brandHome'),
-    onlineCount: document.getElementById('onlineCount'),
+    topFloating: document.getElementById('topFloating'),
     langToggle: document.getElementById('langToggle'),
     langLabel: document.getElementById('langLabel'),
-    soundToggle: document.getElementById('soundToggle'),
-    soundEmoji: document.getElementById('soundEmoji'),
     themeToggle: document.getElementById('themeToggle'),
     sunIcon: document.getElementById('sunIcon'),
     moonIcon: document.getElementById('moonIcon'),
@@ -181,22 +186,36 @@
     quietZoneTimer: document.getElementById('quietZoneTimer'),
 
     landingView: document.getElementById('landingView'),
+    setupView: document.getElementById('setupView'),
     chatView: document.getElementById('chatView'),
 
-    regionBtns: document.querySelectorAll('.region-btn'),
+    onlineCount: document.getElementById('onlineCount'),
+    chatOnlineCount: document.getElementById('chatOnlineCount'),
+    goToSetupBtn: document.getElementById('goToSetupBtn'),
+    goToSetupArrowBtn: document.getElementById('goToSetupArrowBtn'),
+    backToHomeBtn: document.getElementById('backToHomeBtn'),
+
+    regionBtns: document.querySelectorAll('.region-pill-btn'),
+    toggleInterestsBtn: document.getElementById('toggleInterestsBtn'),
+    interestsDrawer: document.getElementById('interestsDrawer'),
     interestInput: document.getElementById('interestInput'),
     tagsList: document.getElementById('tagsList'),
     quickChips: document.querySelectorAll('.chip'),
-    startChatBtn: document.getElementById('startChatBtn'),
-    openRulesBtn: document.getElementById('openRulesBtn'),
+    startFromSetupBtn: document.getElementById('startFromSetupBtn'),
 
     statusDot: document.getElementById('statusDot'),
     chatStatusTitle: document.getElementById('chatStatusTitle'),
-    chatStatusSub: document.getElementById('chatStatusSub'),
-    reportBtn: document.getElementById('reportBtn'),
-    nextBtn: document.getElementById('nextBtn'),
-    nextBtnText: document.getElementById('nextBtnText'),
-    leaveBtn: document.getElementById('leaveBtn'),
+    chatRegionBadge: document.getElementById('chatRegionBadge'),
+    chatMenuBtn: document.getElementById('chatMenuBtn'),
+    chatMenuDropdown: document.getElementById('chatMenuDropdown'),
+    menuEndChat: document.getElementById('menuEndChat'),
+    menuReport: document.getElementById('menuReport'),
+    menuBlock: document.getElementById('menuBlock'),
+    menuSaveChat: document.getElementById('menuSaveChat'),
+    menuSoundToggle: document.getElementById('menuSoundToggle'),
+    menuSoundIcon: document.getElementById('menuSoundIcon'),
+    menuSoundLabel: document.getElementById('menuSoundLabel'),
+    menuThemeRow: document.getElementById('menuThemeRow'),
 
     chatBody: document.getElementById('chatBody'),
     searchingState: document.getElementById('searchingState'),
@@ -205,13 +224,18 @@
     typingIndicator: document.getElementById('typingIndicator'),
 
     chatForm: document.getElementById('chatForm'),
-    icebreakerBtn: document.getElementById('icebreakerBtn'),
+    nextBtn: document.getElementById('nextBtn'),
+    nextBtnText: document.getElementById('nextBtnText'),
     messageInput: document.getElementById('messageInput'),
+    icebreakerBtn: document.getElementById('icebreakerBtn'),
     sendBtn: document.getElementById('sendBtn'),
 
-    rulesModal: document.getElementById('rulesModal'),
-    closeRulesBtn: document.getElementById('closeRulesBtn'),
-    acceptRulesBtn: document.getElementById('acceptRulesBtn'),
+    agePopupModal: document.getElementById('agePopupModal'),
+    ageConfirmCheckbox: document.getElementById('ageConfirmCheckbox'),
+    agePopupError: document.getElementById('agePopupError'),
+    closeAgePopupBtn: document.getElementById('closeAgePopupBtn'),
+    cancelAgePopupBtn: document.getElementById('cancelAgePopupBtn'),
+    confirmAgeBtn: document.getElementById('confirmAgeBtn'),
 
     reportModal: document.getElementById('reportModal'),
     closeReportBtn: document.getElementById('closeReportBtn'),
@@ -220,7 +244,7 @@
   };
 
   let audioCtx = null;
-  function playTone(freq = 620, duration = 0.08) {
+  function playTone(freq = 640, duration = 0.08) {
     if (!soundEnabled) return;
     try {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -249,6 +273,7 @@
       if (val.includes('<strong>')) node.innerHTML = val;
       else node.textContent = val;
     });
+    applySoundUI();
     updateDynamicStatusText();
     localStorage.setItem('tsbd_lang', lang);
   }
@@ -261,16 +286,15 @@
   }
 
   function applySoundUI() {
-    el.soundEmoji.textContent = soundEnabled ? '🔔' : '🔕';
+    el.menuSoundIcon.textContent = soundEnabled ? '🔊' : '🔇';
+    el.menuSoundLabel.textContent = soundEnabled
+      ? (lang === 'bn' ? 'সাউন্ড: চালু' : 'Sound: on')
+      : (lang === 'bn' ? 'সাউন্ড: বন্ধ' : 'Sound: off');
     localStorage.setItem('tsbd_sound', String(soundEnabled));
   }
 
   function updateDynamicStatusText() {
-    const regionText = selectedRegion === 'bd' ? t('regionBD') : t('regionGlobal');
-    el.chatStatusSub.textContent = interests.length
-      ? `${regionText} · ${interests.map((i) => '#' + i).join(' ')}`
-      : regionText;
-
+    el.chatRegionBadge.textContent = selectedRegion === 'bd' ? '· BD' : '· Global';
     if (chatState === 'searching') el.chatStatusTitle.textContent = t('statusSearching');
     else if (chatState === 'connected') {
       el.chatStatusTitle.textContent = t('statusConnected');
@@ -280,6 +304,14 @@
       el.messageInput.placeholder = t('inputPlaceholderOff');
     }
     if (!skipConfirmPending) el.nextBtnText.textContent = t('next');
+  }
+
+  function showScreen(screen) {
+    el.landingView.classList.toggle('hidden', screen !== 'landing');
+    el.setupView.classList.toggle('hidden', screen !== 'setup');
+    el.chatView.classList.toggle('hidden', screen !== 'chat');
+    el.topFloating.classList.toggle('hidden', screen === 'chat');
+    el.chatMenuDropdown.classList.add('hidden');
   }
 
   function renderTags() {
@@ -307,17 +339,10 @@
     renderTags();
   }
 
-  function showView(view) {
-    const isLobby = view === 'lobby';
-    el.landingView.classList.toggle('hidden', !isLobby);
-    el.chatView.classList.toggle('hidden', isLobby);
-  }
-
   function setChatInputEnabled(enabled) {
     el.messageInput.disabled = !enabled;
     el.sendBtn.disabled = !enabled;
     el.icebreakerBtn.disabled = !enabled;
-    el.reportBtn.disabled = !enabled;
     if (enabled) {
       el.messageInput.placeholder = t('inputPlaceholder');
       el.messageInput.focus();
@@ -357,6 +382,7 @@
   }
 
   function appendMessage(sender, text, timestamp, msgId = null) {
+    sessionLog.push(`[${formatTime(timestamp)}] ${sender === 'me' ? 'You' : 'Stranger'}: ${text}`);
     const row = document.createElement('div');
     row.className = `msg-row ${sender}`;
     if (msgId) row.dataset.msgId = msgId;
@@ -381,10 +407,9 @@
     wrap.className = 'disconnected-cta';
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'btn-start-cta modal-cta';
-    btn.style.padding = '0 22px';
+    btn.className = 'btn-emerald-pill btn-modal-go';
     btn.textContent = t('findNewStranger');
-    btn.addEventListener('click', startSearching);
+    btn.addEventListener('click', beginMatchmaking);
     wrap.appendChild(btn);
     el.messagesList.appendChild(wrap);
     scrollToBottom();
@@ -397,37 +422,42 @@
     el.nextBtnText.textContent = t('next');
   }
 
-  function startSearching() {
+  function beginMatchmaking() {
     if (el.interestInput.value.trim()) {
       addInterest(el.interestInput.value);
       el.interestInput.value = '';
     }
-    if (!rulesAccepted) {
-      pendingStartAfterRules = true;
-      el.rulesModal.classList.remove('hidden');
-      return;
-    }
-
     resetSkipConfirm();
+    sessionLog = [];
     el.messagesList.innerHTML = '';
     el.typingIndicator.classList.add('hidden');
     chatState = 'searching';
-    showView('chat');
+    showScreen('chat');
 
     el.searchingState.classList.remove('hidden');
     el.messagesList.classList.add('hidden');
-    el.statusDot.className = 'status-dot';
+    el.statusDot.className = 'status-mini-dot';
     setChatInputEnabled(false);
     updateDynamicStatusText();
 
     socket.emit('find_stranger', { region: selectedRegion, interests });
   }
 
-  function returnToLobby() {
+  function requestStartChatting() {
+    if (!ageVerified) {
+      el.ageConfirmCheckbox.checked = false;
+      el.agePopupError.classList.add('hidden');
+      el.agePopupModal.classList.remove('hidden');
+      return;
+    }
+    beginMatchmaking();
+  }
+
+  function returnToLanding() {
     resetSkipConfirm();
     socket.emit('leave_chat');
     chatState = 'lobby';
-    showView('lobby');
+    showScreen('landing');
   }
 
   function handleNextClick() {
@@ -439,7 +469,7 @@
       skipConfirmTimeout = setTimeout(resetSkipConfirm, 3000);
       return;
     }
-    startSearching();
+    beginMatchmaking();
   }
 
   function startQuietZoneCountdown(ms) {
@@ -460,16 +490,23 @@
     quietCountdownInterval = setInterval(tick, 1000);
   }
 
-  // 0ms Instant Hydration + Smooth Rolling Online Counter
+  // 0ms Instant Hydration + Smooth Rolling Counter
   let displayedOnlineVal = null;
   let countAnimFrame = null;
+
+  function setOnlineText(num) {
+    const formatted = num.toLocaleString();
+    el.onlineCount.textContent = formatted;
+    el.chatOnlineCount.textContent = formatted;
+  }
+
   const cachedOnline = parseInt(localStorage.getItem('tsbd_last_online') || '', 10);
   if (cachedOnline >= 9100 && cachedOnline <= 25000) {
     displayedOnlineVal = cachedOnline;
-    el.onlineCount.textContent = cachedOnline.toLocaleString();
+    setOnlineText(cachedOnline);
   } else {
     displayedOnlineVal = 10200 + Math.floor(Math.random() * 900);
-    el.onlineCount.textContent = displayedOnlineVal.toLocaleString();
+    setOnlineText(displayedOnlineVal);
   }
 
   function animateOnlineCount(target) {
@@ -484,21 +521,22 @@
     const step = (now) => {
       const p = Math.min(1, (now - startTime) / duration);
       displayedOnlineVal = Math.round(startVal + diff * (1 - Math.pow(1 - p, 3)));
-      el.onlineCount.textContent = displayedOnlineVal.toLocaleString();
+      setOnlineText(displayedOnlineVal);
       if (p < 1) countAnimFrame = requestAnimationFrame(step);
       else {
         displayedOnlineVal = target;
-        el.onlineCount.textContent = target.toLocaleString();
+        setOnlineText(target);
       }
     };
     countAnimFrame = requestAnimationFrame(step);
   }
 
+  // Socket events
   socket.on('disconnect', () => {
     if (chatState === 'connected') {
       chatState = 'disconnected';
       setChatInputEnabled(false);
-      el.statusDot.className = 'status-dot disconnected';
+      el.statusDot.className = 'status-mini-dot disconnected';
       el.chatStatusTitle.textContent = 'Reconnecting...';
     }
   });
@@ -516,11 +554,12 @@
   socket.on('matched', (data) => {
     chatState = 'connected';
     resetSkipConfirm();
+    sessionLog = [];
     el.messagesList.innerHTML = '';
     el.typingIndicator.classList.add('hidden');
     el.searchingState.classList.add('hidden');
     el.messagesList.classList.remove('hidden');
-    el.statusDot.className = 'status-dot connected';
+    el.statusDot.className = 'status-mini-dot connected';
     setChatInputEnabled(true);
     updateDynamicStatusText();
 
@@ -549,7 +588,7 @@
     chatState = 'disconnected';
     resetSkipConfirm();
     el.typingIndicator.classList.add('hidden');
-    el.statusDot.className = 'status-dot disconnected';
+    el.statusDot.className = 'status-mini-dot disconnected';
     setChatInputEnabled(false);
     updateDynamicStatusText();
     appendSystemMessage(t('strangerLeft'), 'warn');
@@ -569,7 +608,7 @@
   socket.on('report_confirmed', () => {
     chatState = 'disconnected';
     el.typingIndicator.classList.add('hidden');
-    el.statusDot.className = 'status-dot disconnected';
+    el.statusDot.className = 'status-mini-dot disconnected';
     setChatInputEnabled(false);
     updateDynamicStatusText();
     appendSystemMessage(t('reportSent'), 'warn');
@@ -580,30 +619,20 @@
     startQuietZoneCountdown(data.remainingMs || 300000);
     if (chatState !== 'lobby') {
       chatState = 'lobby';
-      showView('lobby');
+      showScreen('landing');
     }
   });
 
-  // UI Listeners
-  el.brandHome.addEventListener('click', (e) => {
-    e.preventDefault();
-    if (chatState !== 'lobby') returnToLobby();
-  });
-
-  el.langToggle.addEventListener('click', () => {
-    lang = lang === 'en' ? 'bn' : 'en';
-    applyLanguage();
-  });
-
-  el.themeToggle.addEventListener('click', () => {
-    theme = theme === 'dark' ? 'light' : 'dark';
-    applyTheme();
-  });
-
-  el.soundToggle.addEventListener('click', () => {
-    soundEnabled = !soundEnabled;
-    applySoundUI();
-    if (soundEnabled) playTone(660, 0.08);
+  // Navigation & Setup listeners
+  const openSetup = () => {
+    chatState = 'setup';
+    showScreen('setup');
+  };
+  el.goToSetupBtn.addEventListener('click', openSetup);
+  el.goToSetupArrowBtn.addEventListener('click', openSetup);
+  el.backToHomeBtn.addEventListener('click', () => {
+    chatState = 'lobby';
+    showScreen('landing');
   });
 
   el.regionBtns.forEach((btn) => {
@@ -613,6 +642,11 @@
       selectedRegion = btn.getAttribute('data-region');
       updateDynamicStatusText();
     });
+  });
+
+  el.toggleInterestsBtn.addEventListener('click', () => {
+    const isHidden = el.interestsDrawer.classList.toggle('hidden');
+    if (!isHidden) el.interestInput.focus();
   });
 
   el.interestInput.addEventListener('keydown', (e) => {
@@ -630,20 +664,93 @@
     chip.addEventListener('click', () => addInterest(chip.getAttribute('data-tag')));
   });
 
-  el.startChatBtn.addEventListener('click', startSearching);
+  // Start chatting from Setup → triggers 18+ popup!
+  el.startFromSetupBtn.addEventListener('click', requestStartChatting);
+
+  // 18+ Popup listeners
+  const closeAgePopup = () => el.agePopupModal.classList.add('hidden');
+  el.closeAgePopupBtn.addEventListener('click', closeAgePopup);
+  el.cancelAgePopupBtn.addEventListener('click', closeAgePopup);
+  el.ageConfirmCheckbox.addEventListener('change', () => {
+    if (el.ageConfirmCheckbox.checked) el.agePopupError.classList.add('hidden');
+  });
+  el.confirmAgeBtn.addEventListener('click', () => {
+    if (!el.ageConfirmCheckbox.checked) {
+      el.agePopupError.classList.remove('hidden');
+      return;
+    }
+    ageVerified = true;
+    sessionStorage.setItem('tsbd_age_ok', 'true');
+    closeAgePopup();
+    beginMatchmaking();
+  });
+
+  // Theme & Language toggles
+  el.langToggle.addEventListener('click', () => {
+    lang = lang === 'en' ? 'bn' : 'en';
+    applyLanguage();
+  });
+  el.themeToggle.addEventListener('click', () => {
+    theme = theme === 'dark' ? 'light' : 'dark';
+    applyTheme();
+  });
+
+  // 3-Dot Chat Menu
+  el.chatMenuBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const hidden = el.chatMenuDropdown.classList.toggle('hidden');
+    el.chatMenuBtn.setAttribute('aria-expanded', String(!hidden));
+  });
+  document.addEventListener('click', (e) => {
+    if (!el.chatMenuDropdown.contains(e.target) && !el.chatMenuBtn.contains(e.target)) {
+      el.chatMenuDropdown.classList.add('hidden');
+      el.chatMenuBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  el.menuEndChat.addEventListener('click', returnToLanding);
+  el.menuBlock.addEventListener('click', () => {
+    el.chatMenuDropdown.classList.add('hidden');
+    beginMatchmaking();
+  });
+  el.menuReport.addEventListener('click', () => {
+    el.chatMenuDropdown.classList.add('hidden');
+    if (chatState === 'connected') el.reportModal.classList.remove('hidden');
+  });
+  el.menuSaveChat.addEventListener('click', () => {
+    el.chatMenuDropdown.classList.add('hidden');
+    if (!sessionLog.length) return;
+    const blob = new Blob([sessionLog.join('\n')], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `twostrangersbd-chat-${Date.now()}.txt`;
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+  el.menuSoundToggle.addEventListener('click', () => {
+    soundEnabled = !soundEnabled;
+    applySoundUI();
+    if (soundEnabled) playTone(660, 0.08);
+  });
+  el.menuThemeRow.addEventListener('click', () => {
+    theme = theme === 'dark' ? 'light' : 'dark';
+    applyTheme();
+  });
+
   el.cancelSearchBtn.addEventListener('click', () => {
     socket.emit('cancel_search');
-    chatState = 'lobby';
-    showView('lobby');
+    chatState = 'setup';
+    showScreen('setup');
   });
   el.nextBtn.addEventListener('click', handleNextClick);
-  el.leaveBtn.addEventListener('click', returnToLobby);
 
+  // Composer
   let msgSeq = 0;
   function resizeComposer() {
     el.messageInput.style.height = 'auto';
-    el.messageInput.style.height = Math.min(el.messageInput.scrollHeight, 120) + 'px';
-    el.messageInput.classList.toggle('has-scroll', el.messageInput.scrollHeight > 120);
+    el.messageInput.style.height = Math.min(el.messageInput.scrollHeight, 110) + 'px';
+    el.messageInput.classList.toggle('has-scroll', el.messageInput.scrollHeight > 110);
   }
 
   el.chatForm.addEventListener('submit', (e) => {
@@ -694,33 +801,12 @@
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      if (!el.rulesModal.classList.contains('hidden')) return el.rulesModal.classList.add('hidden');
+      if (!el.agePopupModal.classList.contains('hidden')) return closeAgePopup();
       if (!el.reportModal.classList.contains('hidden')) return el.reportModal.classList.add('hidden');
       if (chatState === 'connected' || chatState === 'disconnected') handleNextClick();
     }
   });
 
-  el.openRulesBtn.addEventListener('click', () => {
-    pendingStartAfterRules = false;
-    el.rulesModal.classList.remove('hidden');
-  });
-  el.closeRulesBtn.addEventListener('click', () => {
-    pendingStartAfterRules = false;
-    el.rulesModal.classList.add('hidden');
-  });
-  el.acceptRulesBtn.addEventListener('click', () => {
-    rulesAccepted = true;
-    localStorage.setItem('tsbd_rules_v1', 'true');
-    el.rulesModal.classList.add('hidden');
-    if (pendingStartAfterRules) {
-      pendingStartAfterRules = false;
-      startSearching();
-    }
-  });
-
-  el.reportBtn.addEventListener('click', () => {
-    if (chatState === 'connected') el.reportModal.classList.remove('hidden');
-  });
   const closeReport = () => el.reportModal.classList.add('hidden');
   el.closeReportBtn.addEventListener('click', closeReport);
   el.cancelReportBtn.addEventListener('click', closeReport);
@@ -731,6 +817,5 @@
   });
 
   applyTheme();
-  applySoundUI();
   applyLanguage();
 })();
