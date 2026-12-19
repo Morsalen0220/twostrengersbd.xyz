@@ -1,0 +1,573 @@
+const express = require('express');
+const fs = require('fs');
+const http = require('http');
+const path = require('path');
+const { Server } = require('socket.io');
+
+const app = express();
+const server = http.createServer(app);
+const io = new Server(server, {
+  cors: { origin: '*' },
+  transports: ['websocket', 'polling'],
+  perMessageDeflate: false,
+  httpCompression: false,
+  maxHttpBufferSize: 1e4,
+  pingInterval: 25000,
+  pingTimeout: 20000
+});
+
+const LISTEN_TARGET = process.env.SOCKET || process.env.PORT || 3001;
+const SITE_URL = (process.env.SITE_URL || 'https://twostrengersbd.xyz').replace(/\/+$/, '');
+const ADMIN_PIN = (process.env.ADMIN_PIN || '78787878').trim();
+
+// Organic public online counter (9,100 to 25,000, moves ±50..500 every 20 seconds)
+const DISPLAY_MIN = 9100;
+const DISPLAY_MAX = 25000;
+const DISPLAY_MAX_STEP = 500;
+let displayBaseOnline = 10000 + Math.floor(Math.random() * 1800);
+let displayTrend = 1;
+
+function getDisplayedOnlineCount() {
+  const realCount = io.engine.clientsCount;
+  return Math.max(DISPLAY_MIN, Math.min(DISPLAY_MAX, displayBaseOnline + realCount));
+}
+
+setInterval(() => {
+  if (displayBaseOnline >= DISPLAY_MAX - 800) {
+    displayTrend = -1;
+  } else if (displayBaseOnline <= DISPLAY_MIN + 800) {
+    displayTrend = 1;
+  } else if (Math.random() < 0.35) {
+    displayTrend *= -1;
+  }
+
+  const step = 50 + Math.floor(Math.random() * (DISPLAY_MAX_STEP - 50 + 1));
+  const direction = Math.random() < 0.72 ? displayTrend : -displayTrend;
+  displayBaseOnline = Math.max(
+    DISPLAY_MIN,
+    Math.min(DISPLAY_MAX, displayBaseOnline + direction * step)
+  );
+  broadcastStats(true);
+}, 20 * 1000);
+
+// Optional Ad Networks config via hosting Environment variables (AdSense or Adsterra)
+const RAW_ADSENSE_ID = (process.env.ADSENSE_PUB_ID || '').trim();
+const ADSENSE_CLIENT_ID = RAW_ADSENSE_ID
+  ? RAW_ADSENSE_ID.startsWith('ca-')
+    ? RAW_ADSENSE_ID
+    : `ca-${RAW_ADSENSE_ID}`
+  : '';
+const ADSENSE_PUB_NUM = ADSENSE_CLIENT_ID ? ADSENSE_CLIENT_ID.replace(/^ca-/, '') : '';
+const ADSENSE_SLOT_ID = (process.env.ADSENSE_SLOT_ID || '').trim();
+const ADSTERRA_BANNER_HTML = (process.env.ADSTERRA_BANNER_HTML || '').trim();
+
+const rawIndexHtml = fs.readFileSync(path.join(__dirname, 'public', 'index.html'), 'utf8');
+const adsenseHeadSnippet = ADSENSE_CLIENT_ID
+  ? `<meta name="google-adsense-account" content="${ADSENSE_CLIENT_ID}" />\n  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}" crossorigin="anonymous"></script>`
+  : '';
+
+let adSlot1Snippet = '';
+if (ADSTERRA_BANNER_HTML) {
+  adSlot1Snippet = `<div class="ad-container" aria-label="Sponsored">\n        <span class="ad-label">Sponsored</span>\n        ${ADSTERRA_BANNER_HTML}\n      </div>`;
+} else if (ADSENSE_CLIENT_ID && ADSENSE_SLOT_ID) {
+  adSlot1Snippet = `<div class="ad-container" aria-label="Advertisement">\n        <span class="ad-label">Advertisement</span>\n        <ins class="adsbygoogle" style="display:block" data-ad-client="${ADSENSE_CLIENT_ID}" data-ad-slot="${ADSENSE_SLOT_ID}" data-ad-format="auto" data-full-width-responsive="true"></ins>\n        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>\n      </div>`;
+}
+
+const renderedIndexHtml = rawIndexHtml
+  .replace('<!-- ADSENSE_HEAD -->', adsenseHeadSnippet)
+  .replace('<!-- AD_SLOT_1 -->', adSlot1Snippet);
+
+app.set('trust proxy', 1);
+
+function getBaseUrl(req) {
+  if (SITE_URL) return SITE_URL;
+  const proto = req.headers['x-forwarded-proto'] || req.protocol || 'http';
+  const host = req.headers['x-forwarded-host'] || req.get('host');
+  return `${proto}://${host}`;
+}
+
+app.use((_req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  next();
+});
+
+app.get('/', (_req, res) => {
+  res.setHeader('Cache-Control', 'no-cache');
+  res.type('text/html; charset=utf-8').send(renderedIndexHtml);
+});
+
+app.get('/about', (_req, res) => res.sendFile(path.join(__dirname, 'public', 'about.html')));
+app.get('/contact', (_req, res) => res.sendFile(path.join(__dirname, 'public', 'contact.html')));
+app.get('/privacy', (_req, res) => res.sendFile(path.join(__dirname, 'public', 'privacy.html')));
+app.get('/terms', (_req, res) => res.sendFile(path.join(__dirname, 'public', 'terms.html')));
+app.get('/guidelines', (_req, res) => res.sendFile(path.join(__dirname, 'public', 'guidelines.html')));
+
+app.get('/admin', (_req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  res.sendFile(path.join(__dirname, 'public', 'admin.html'));
+});
+
+app.get('/api/admin/stats', (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  const pin = String(req.headers['x-admin-pin'] || '').trim();
+  if (pin !== ADMIN_PIN) {
+    return res.status(401).json({ error: 'Invalid PIN' });
+  }
+
+  const now = Date.now();
+  let quietZoneActive = 0;
+  for (const rec of ipModeration.values()) {
+    if (rec.quietUntil > now) quietZoneActive += 1;
+  }
+
+  const waitingGlobal = waitingQueue.filter((e) => e.region === 'global').length;
+  const waitingBD = waitingQueue.filter((e) => e.region === 'bd').length;
+
+  return res.json({
+    realOnline: io.engine.clientsCount,
+    displayedOnline: getDisplayedOnlineCount(),
+    activeRooms: activeRooms.size,
+    realChatting: activeRooms.size * 2,
+    waitingTotal: waitingQueue.length,
+    waitingGlobal,
+    waitingBD,
+    quietZoneActive,
+    uptimeSeconds: Math.floor(process.uptime()),
+    memoryMB: Math.round(process.memoryUsage().rss / (1024 * 1024))
+  });
+});
+
+app.get('/ads.txt', (_req, res) => {
+  if (!ADSENSE_PUB_NUM) {
+    return res
+      .type('text/plain')
+      .send('# Set ADSENSE_PUB_ID in environment variables to activate ads.txt\n');
+  }
+  res.type('text/plain').send(`google.com, ${ADSENSE_PUB_NUM}, DIRECT, f08c47fec0942fa0\n`);
+});
+
+app.get('/robots.txt', (req, res) => {
+  const base = getBaseUrl(req);
+  res.type('text/plain').send(
+    [
+      'User-agent: *',
+      'Allow: /',
+      'Disallow: /socket.io/',
+      'Disallow: /health',
+      '',
+      `Sitemap: ${base}/sitemap.xml`
+    ].join('\n')
+  );
+});
+
+app.get('/sitemap.xml', (req, res) => {
+  const base = getBaseUrl(req);
+  const lastmod = new Date().toISOString().split('T')[0];
+  const pages = [
+    { loc: '/', changefreq: 'daily', priority: '1.0' },
+    { loc: '/about', changefreq: 'monthly', priority: '0.7' },
+    { loc: '/contact', changefreq: 'monthly', priority: '0.6' },
+    { loc: '/guidelines', changefreq: 'monthly', priority: '0.6' },
+    { loc: '/privacy', changefreq: 'monthly', priority: '0.5' },
+    { loc: '/terms', changefreq: 'monthly', priority: '0.5' }
+  ];
+  const urlsXml = pages
+    .map(
+      (p) =>
+        `  <url>\n    <loc>${base}${p.loc}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>${p.changefreq}</changefreq>\n    <priority>${p.priority}</priority>\n  </url>`
+    )
+    .join('\n');
+
+  res.type('application/xml').send(
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urlsXml}\n</urlset>`
+  );
+});
+
+app.use(
+  express.static(path.join(__dirname, 'public'), {
+    etag: true,
+    setHeaders: (res, filePath) => {
+      if (/\.(html|css|js)$/i.test(filePath)) {
+        res.setHeader('Cache-Control', 'no-cache');
+      } else {
+        res.setHeader('Cache-Control', 'public, max-age=86400');
+      }
+    }
+  })
+);
+
+// --- Ephemeral In-Memory Matchmaking & Moderation ---
+const waitingQueue = [];
+const activeRooms = new Map();
+const userState = new Map();
+const ipModeration = new Map();
+
+const QUIET_ZONE_DURATION_MS = 5 * 60 * 1000;
+const REPORTS_FOR_QUIET_ZONE = 3;
+const MAX_MSG_LENGTH = 1000;
+const RATE_LIMIT_WINDOW_MS = 5000;
+const RATE_LIMIT_MAX_MSGS = 6;
+
+const BLOCKED_PATTERNS = [
+  /\b(sex|sexy|horny|porn|nude|nudes|boobs|pussy|dick|cock|fuck\s*you|motherfucker|bitch|cunt|slut|whore)\b/i,
+  /\b(magi|khanki|chuda|chudi|chodo|madarcod|madarchod|madarchud|banchod|bainchod|bokachoda|bara|bal)\b/i,
+  /(https?:\/\/[^\s]+){2,}/i
+];
+
+function getClientIp(socket) {
+  const forwarded = socket.handshake.headers['x-forwarded-for'];
+  if (forwarded) return forwarded.split(',')[0].trim();
+  return socket.handshake.address || socket.id;
+}
+
+function getModerationRecord(ip) {
+  let rec = ipModeration.get(ip);
+  if (!rec) {
+    rec = { reports: 0, quietUntil: 0 };
+    ipModeration.set(ip, rec);
+  }
+  return rec;
+}
+
+function isInQuietZone(ip) {
+  const rec = getModerationRecord(ip);
+  if (rec.quietUntil > Date.now()) return rec.quietUntil - Date.now();
+  if (rec.quietUntil > 0 && rec.quietUntil <= Date.now()) {
+    rec.quietUntil = 0;
+    rec.reports = 0;
+  }
+  return 0;
+}
+
+function sanitizeInterests(rawInterests) {
+  if (!Array.isArray(rawInterests)) return [];
+  return rawInterests
+    .map((t) => String(t).trim().toLowerCase().slice(0, 24))
+    .filter((t) => t.length > 0)
+    .slice(0, 5);
+}
+
+function getSharedInterests(a, b) {
+  if (!a.length || !b.length) return [];
+  const setB = new Set(b);
+  return a.filter((tag) => setB.has(tag));
+}
+
+let statsTimer = null;
+function broadcastStats(immediate = false) {
+  const emitNow = () => {
+    statsTimer = null;
+    io.emit('stats', { online: getDisplayedOnlineCount() });
+  };
+  if (immediate) {
+    if (statsTimer) clearTimeout(statsTimer);
+    emitNow();
+    return;
+  }
+  if (!statsTimer) {
+    statsTimer = setTimeout(emitNow, 800);
+  }
+}
+
+function removeFromQueue(socketId) {
+  const idx = waitingQueue.findIndex((entry) => entry.socketId === socketId);
+  if (idx !== -1) waitingQueue.splice(idx, 1);
+}
+
+function leaveCurrentRoom(socketId, notifyPartner = true, reason = 'stranger_left') {
+  const state = userState.get(socketId);
+  if (!state || !state.roomId) return;
+
+  const roomId = state.roomId;
+  const partnerId = state.partnerId;
+
+  const socket = io.sockets.sockets.get(socketId);
+  if (socket) socket.leave(roomId);
+
+  state.roomId = null;
+  state.partnerId = null;
+  state.lastPartnerId = partnerId;
+  activeRooms.delete(roomId);
+
+  if (partnerId) {
+    const partnerState = userState.get(partnerId);
+    const partnerSocket = io.sockets.sockets.get(partnerId);
+    if (partnerSocket) {
+      partnerSocket.leave(roomId);
+      if (notifyPartner) partnerSocket.emit('partner_disconnected', { reason });
+    }
+    if (partnerState) {
+      partnerState.roomId = null;
+      partnerState.partnerId = null;
+      partnerState.lastPartnerId = socketId;
+    }
+  }
+  broadcastStats();
+}
+
+function tryMatch(entry) {
+  const now = Date.now();
+  let bestIdx = -1;
+  let bestScore = -1;
+
+  for (let i = 0; i < waitingQueue.length; i++) {
+    const candidate = waitingQueue[i];
+    if (candidate.socketId === entry.socketId) continue;
+    if (!io.sockets.sockets.has(candidate.socketId)) continue;
+
+    const recentlyPaired =
+      entry.lastPartnerId === candidate.socketId ||
+      candidate.lastPartnerId === entry.socketId;
+    const waitedMs = now - Math.min(entry.joinedAt, candidate.joinedAt);
+    if (recentlyPaired && waitedMs < 2000) continue;
+
+    const shared = getSharedInterests(entry.interests, candidate.interests);
+    let score = 10 + shared.length * 25;
+    if (entry.region === candidate.region) score += 15;
+    if (recentlyPaired) score -= 8;
+
+    if (score > bestScore) {
+      bestScore = score;
+      bestIdx = i;
+    }
+  }
+
+  if (bestIdx === -1) return false;
+
+  const partner = waitingQueue.splice(bestIdx, 1)[0];
+  removeFromQueue(entry.socketId);
+
+  const socketA = io.sockets.sockets.get(entry.socketId);
+  const socketB = io.sockets.sockets.get(partner.socketId);
+  if (!socketA || !socketB) return false;
+
+  const roomId = `room_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+  socketA.join(roomId);
+  socketB.join(roomId);
+
+  activeRooms.set(roomId, {
+    users: [entry.socketId, partner.socketId],
+    createdAt: Date.now()
+  });
+
+  const stateA = userState.get(entry.socketId);
+  const stateB = userState.get(partner.socketId);
+  if (stateA) {
+    stateA.roomId = roomId;
+    stateA.partnerId = partner.socketId;
+  }
+  if (stateB) {
+    stateB.roomId = roomId;
+    stateB.partnerId = entry.socketId;
+  }
+
+  const sharedInterests = getSharedInterests(entry.interests, partner.interests);
+  socketA.emit('matched', { roomId, region: entry.region, sharedInterests });
+  socketB.emit('matched', { roomId, region: partner.region, sharedInterests });
+  broadcastStats();
+  return true;
+}
+
+setInterval(() => {
+  for (let i = waitingQueue.length - 1; i >= 0; i--) {
+    if (!io.sockets.sockets.has(waitingQueue[i].socketId)) {
+      waitingQueue.splice(i, 1);
+    }
+  }
+  if (waitingQueue.length < 2) return;
+
+  let attempts = 0;
+  const maxAttempts = Math.min(waitingQueue.length, 50);
+  for (let i = 0; i < waitingQueue.length && attempts < maxAttempts; i++) {
+    attempts += 1;
+    const entry = waitingQueue[i];
+    if (!entry) continue;
+    if (tryMatch(entry)) {
+      i = Math.max(-1, i - 1);
+    }
+  }
+}, 1500);
+
+setInterval(() => {
+  const now = Date.now();
+  for (const [ip, rec] of ipModeration.entries()) {
+    if (rec.quietUntil <= now && rec.reports < REPORTS_FOR_QUIET_ZONE) {
+      ipModeration.delete(ip);
+    }
+  }
+}, 10 * 60 * 1000);
+
+io.on('connection', (socket) => {
+  const clientIp = getClientIp(socket);
+
+  userState.set(socket.id, {
+    roomId: null,
+    partnerId: null,
+    lastPartnerId: null,
+    region: 'bd',
+    interests: [],
+    msgTimestamps: [],
+    strikes: 0,
+    ip: clientIp
+  });
+
+  const microStep = 3 + Math.floor(Math.random() * 16);
+  const microDir = Math.random() < 0.5 ? 1 : -1;
+  displayBaseOnline = Math.max(
+    DISPLAY_MIN,
+    Math.min(DISPLAY_MAX, displayBaseOnline + microDir * microStep)
+  );
+
+  socket.emit('stats', { online: getDisplayedOnlineCount() });
+  broadcastStats();
+
+  const remainingQuiet = isInQuietZone(clientIp);
+  if (remainingQuiet > 0) {
+    socket.emit('quiet_zone', { remainingMs: remainingQuiet });
+  }
+
+  socket.on('find_stranger', (payload = {}) => {
+    const state = userState.get(socket.id);
+    if (!state) return;
+
+    const quietMs = isInQuietZone(state.ip);
+    if (quietMs > 0) {
+      socket.emit('quiet_zone', { remainingMs: quietMs });
+      return;
+    }
+
+    leaveCurrentRoom(socket.id, true, 'stranger_left');
+    removeFromQueue(socket.id);
+
+    const region = payload.region === 'global' ? 'global' : 'bd';
+    const interests = sanitizeInterests(payload.interests);
+
+    state.region = region;
+    state.interests = interests;
+
+    const entry = {
+      socketId: socket.id,
+      region,
+      interests,
+      joinedAt: Date.now(),
+      lastPartnerId: state.lastPartnerId
+    };
+
+    const matched = tryMatch(entry);
+    if (!matched) {
+      waitingQueue.push(entry);
+      socket.emit('searching', { region, interests });
+      broadcastStats();
+    }
+  });
+
+  socket.on('cancel_search', () => {
+    removeFromQueue(socket.id);
+    socket.emit('search_cancelled');
+    broadcastStats();
+  });
+
+  socket.on('send_message', (payload = {}) => {
+    const state = userState.get(socket.id);
+    if (!state || !state.roomId || !state.partnerId) return;
+
+    const quietMs = isInQuietZone(state.ip);
+    if (quietMs > 0) {
+      leaveCurrentRoom(socket.id, true, 'stranger_left');
+      socket.emit('quiet_zone', { remainingMs: quietMs });
+      return;
+    }
+
+    const rawText = typeof payload.text === 'string' ? payload.text : '';
+    const text = rawText.trim().slice(0, MAX_MSG_LENGTH);
+    if (!text) return;
+
+    const clientMsgId = typeof payload.clientMsgId === 'string' ? payload.clientMsgId.slice(0, 32) : null;
+
+    const now = Date.now();
+    state.msgTimestamps = state.msgTimestamps.filter((ts) => now - ts < RATE_LIMIT_WINDOW_MS);
+    if (state.msgTimestamps.length >= RATE_LIMIT_MAX_MSGS) {
+      socket.emit('system_warning', { code: 'rate_limit', clientMsgId });
+      return;
+    }
+    state.msgTimestamps.push(now);
+
+    const isFlagged = BLOCKED_PATTERNS.some((regex) => regex.test(text));
+    if (isFlagged) {
+      socket.emit('system_warning', { code: 'profanity', clientMsgId });
+      return;
+    }
+
+    const partnerSocket = io.sockets.sockets.get(state.partnerId);
+    if (!partnerSocket) {
+      leaveCurrentRoom(socket.id, false);
+      socket.emit('partner_disconnected', { reason: 'stranger_left' });
+      return;
+    }
+
+    const messageData = { text, timestamp: now };
+    partnerSocket.emit('receive_message', messageData);
+    socket.emit('message_ack', { clientMsgId, timestamp: now });
+  });
+
+  socket.on('typing', (isTyping) => {
+    const state = userState.get(socket.id);
+    if (!state || !state.partnerId) return;
+    const partnerSocket = io.sockets.sockets.get(state.partnerId);
+    if (partnerSocket) partnerSocket.emit('partner_typing', Boolean(isTyping));
+  });
+
+  socket.on('leave_chat', () => {
+    removeFromQueue(socket.id);
+    leaveCurrentRoom(socket.id, true, 'stranger_left');
+  });
+
+  socket.on('report_stranger', (payload = {}) => {
+    const state = userState.get(socket.id);
+    if (!state || !state.partnerId) return;
+
+    const partnerId = state.partnerId;
+    const partnerState = userState.get(partnerId);
+    const reason = String(payload.reason || 'other').slice(0, 40);
+
+    if (partnerState) {
+      const rec = getModerationRecord(partnerState.ip);
+      rec.reports += 1;
+      if (rec.reports >= REPORTS_FOR_QUIET_ZONE) {
+        rec.quietUntil = Date.now() + QUIET_ZONE_DURATION_MS;
+        const partnerSocket = io.sockets.sockets.get(partnerId);
+        if (partnerSocket) {
+          partnerSocket.emit('quiet_zone', { remainingMs: QUIET_ZONE_DURATION_MS });
+        }
+      }
+    }
+
+    leaveCurrentRoom(socket.id, true, 'reported');
+    socket.emit('report_confirmed', { reason });
+  });
+
+  socket.on('disconnect', () => {
+    removeFromQueue(socket.id);
+    leaveCurrentRoom(socket.id, true, 'stranger_left');
+    userState.delete(socket.id);
+    broadcastStats();
+  });
+});
+
+app.get('/health', (_req, res) => {
+  res.json({ status: 'ok' });
+});
+
+server.listen(LISTEN_TARGET, () => {
+  console.log(`Two Strangers BD server listening on ${LISTEN_TARGET}`);
+});
+
+process.on('uncaughtException', (err) => {
+  console.error('Uncaught exception:', err.message);
+});
+process.on('unhandledRejection', (reason) => {
+  console.error('Unhandled rejection:', reason);
+});
