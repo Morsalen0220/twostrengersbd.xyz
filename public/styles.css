@@ -247,7 +247,7 @@ body {
   transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
 }
 
-.btn-emerald-pill.btn-full { width: 100%; flex: none; }
+.btn-emerald-pill.btn-full { width: 100%; flex: none; height: 48px; }
 
 .btn-emerald-circle {
   width: 54px;
@@ -367,54 +367,56 @@ body {
 .setup-stage {
   flex: 1;
   width: 100%;
+  min-height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 40px 16px 36px;
+  padding: 16px 16px 20px;
 }
 
 .setup-wrap {
   width: 100%;
-  max-width: 540px;
+  max-width: 520px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 10px;
 }
 
 .back-heading {
   align-self: flex-start;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   background: none;
   border: none;
   color: var(--heading);
   font-family: inherit;
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   font-weight: 800;
   cursor: pointer;
-  padding: 4px 0;
+  padding: 2px 0;
 }
 
 .setup-card {
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 18px 20px;
+  border-radius: 18px;
+  padding: 12px 14px;
   box-shadow: var(--shadow-card);
 }
 
 .rules-card {
-  padding: 6px 20px;
+  padding: 4px 16px;
 }
 
 .rule-row {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 11px 0;
+  gap: 10px;
+  padding: 7px 0;
   border-bottom: 1px solid var(--border);
-  font-size: 0.88rem;
+  font-size: 0.85rem;
+  line-height: 1.35;
   color: var(--text);
 }
 
@@ -422,41 +424,41 @@ body {
 
 .rule-tag {
   flex-shrink: 0;
-  padding: 3px 9px;
+  padding: 2px 8px;
   border-radius: 999px;
   background: var(--emerald-soft);
   color: var(--emerald);
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 800;
   letter-spacing: 0.04em;
 }
 
 .match-label {
-  font-size: 0.84rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: var(--text-muted);
-  margin-bottom: 10px;
+  margin-bottom: 7px;
 }
 
 .region-toggle-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-bottom: 12px;
+  gap: 8px;
+  margin-bottom: 8px;
 }
 
 .region-pill-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  height: 44px;
-  border-radius: 12px;
+  gap: 7px;
+  height: 38px;
+  border-radius: 11px;
   border: 1.5px solid var(--border);
   background: var(--card-bg);
   color: var(--text);
   font-family: inherit;
-  font-size: 0.9rem;
+  font-size: 0.86rem;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.14s;
@@ -470,8 +472,8 @@ body {
 
 .interests-bar {
   border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 10px 12px;
+  border-radius: 12px;
+  padding: 7px 10px;
   background: var(--surface-soft);
 }
 
@@ -479,38 +481,39 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
 }
 
 .interests-title-wrap {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
 }
 
 .interests-icon {
-  width: 32px;
-  height: 32px;
-  border-radius: 10px;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
   background: var(--card-bg);
   border: 1px solid var(--border);
   display: grid;
   place-items: center;
+  font-size: 0.85rem;
   font-weight: 800;
   color: var(--emerald);
 }
 
-.interests-title { font-size: 0.88rem; font-weight: 700; color: var(--heading); }
-.interests-sub { font-size: 0.74rem; color: var(--text-muted); }
+.interests-title { font-size: 0.84rem; font-weight: 700; color: var(--heading); }
+.interests-sub { font-size: 0.72rem; color: var(--text-muted); }
 
 .btn-add-mini {
-  padding: 6px 14px;
+  padding: 5px 13px;
   border-radius: 999px;
   border: none;
   background: var(--emerald);
   color: #ffffff;
   font-family: inherit;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
 }
