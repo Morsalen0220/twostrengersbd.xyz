@@ -93,7 +93,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=3" />
+  <link rel="stylesheet" href="/styles.css?v=4" />
   <link rel="preload" href="/socket.io/socket.io.js" as="script" />
   <!-- ADSENSE_HEAD -->
 </head>
@@ -298,8 +298,12 @@
       </div>
 
       <!-- Start Chatting CTA (triggers 18+ popup before matching!) -->
-      <button type="button" class="btn-emerald-pill btn-full" id="startFromSetupBtn" data-i18n="startChatting">
-        Start chatting
+      <button type="button" class="btn-emerald-pill btn-full btn-with-arrow" id="startFromSetupBtn">
+        <span data-i18n="startChatting">Start chatting</span>
+        <svg class="btn-arrow-anim" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
       </button>
     </div>
   </section>

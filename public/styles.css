@@ -249,6 +249,18 @@ body {
 
 .btn-emerald-pill.btn-full { width: 100%; flex: none; height: 48px; }
 
+.btn-with-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.btn-arrow-anim {
+  flex-shrink: 0;
+  animation: arrowNudge 1.35s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+
 .btn-emerald-circle {
   width: 54px;
   height: 54px;
