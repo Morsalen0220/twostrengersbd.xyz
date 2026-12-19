@@ -16,7 +16,7 @@ const io = new Server(server, {
   pingTimeout: 20000
 });
 
-const LISTEN_TARGET = process.env.SOCKET || process.env.PORT || 3001;
+const LISTEN_TARGET = process.env.SOCKET || process.env.PORT || process.env.SERVER_PORT || 3001;
 const SITE_URL = (process.env.SITE_URL || 'https://twostrengersbd.xyz').replace(/\/+$/, '');
 const ADMIN_PIN = (process.env.ADMIN_PIN || '78787878').trim();
 
