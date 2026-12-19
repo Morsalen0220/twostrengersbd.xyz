@@ -86,7 +86,12 @@ function getBaseUrl(req) {
   return `${proto}://${host}`;
 }
 
-app.use((_req, res, next) => {
+app.use((req, res, next) => {
+  // Force HTTPS in production behind reverse proxy (fixes "Not secure" when visiting http://)
+  const proto = req.headers['x-forwarded-proto'];
+  if (proto && proto.split(',')[0].trim() === 'http') {
+    return res.redirect(301, `https://${req.get('host')}${req.originalUrl}`);
+  }
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   res.setHeader('X-Frame-Options', 'SAMEORIGIN');
