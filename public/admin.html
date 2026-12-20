@@ -6,23 +6,25 @@
   <meta name="robots" content="noindex, nofollow" />
   <title>Admin — Two Strangers BD</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="stylesheet" href="/styles.css?v=1" />
+  <link rel="stylesheet" href="/styles.css?v=5" />
   <style>
     .admin-wrap { min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
-    .admin-card { width: 100%; max-width: 680px; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); }
-    .admin-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 22px; border-bottom: 1px solid var(--border); background: var(--surface-alt); }
-    .admin-title { font-size: 0.96rem; font-weight: 700; color: var(--pine); display: flex; align-items: center; gap: 8px; }
+    .admin-card { width: 100%; max-width: 680px; background: var(--card-bg); border: 1px solid var(--border-strong); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-card); }
+    .admin-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 22px; border-bottom: 1px solid var(--border); background: var(--surface-soft); }
+    .admin-title { font-size: 0.96rem; font-weight: 700; color: var(--heading); display: flex; align-items: center; gap: 8px; }
     .pin-body { padding: 32px 24px; display: flex; flex-direction: column; gap: 14px; max-width: 340px; margin: 0 auto; }
-    .pin-input { width: 100%; height: 46px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--surface-alt); color: var(--pine); font-family: ui-monospace, monospace; font-size: 1.05rem; letter-spacing: 0.16em; text-align: center; outline: none; }
+    .pin-input { width: 100%; height: 46px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--surface-soft); color: var(--heading); font-family: ui-monospace, monospace; font-size: 1.05rem; letter-spacing: 0.16em; text-align: center; outline: none; }
     .pin-error { color: var(--danger); font-size: 0.82rem; text-align: center; min-height: 18px; }
     .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); }
     .stat-cell { padding: 20px 22px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; }
     .stat-cell:nth-child(2n) { border-right: none; }
     .stat-label { font-family: ui-monospace, monospace; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
-    .stat-value { font-size: 1.9rem; font-weight: 800; color: var(--pine); }
+    .stat-value { font-size: 1.9rem; font-weight: 800; color: var(--heading); }
     .stat-value.highlight { color: var(--signal); }
     .stat-sub { font-size: 0.76rem; color: var(--text-muted); }
-    .admin-foot { display: flex; align-items: center; justify-content: space-between; padding: 12px 22px; background: var(--surface-alt); font-family: ui-monospace, monospace; font-size: 0.74rem; color: var(--text-muted); }
+    .admin-foot { display: flex; align-items: center; justify-content: space-between; padding: 12px 22px; background: var(--surface-soft); font-family: ui-monospace, monospace; font-size: 0.74rem; color: var(--text-muted); }
+    .btn-admin-unlock { height: 44px; border-radius: 999px; border: none; background: var(--emerald); color: #fff; font-weight: 700; cursor: pointer; }
+    .btn-admin-lock { padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border-strong); background: transparent; color: var(--heading); font-size: 0.8rem; font-weight: 600; cursor: pointer; }
     @media (max-width: 560px) { .stats-grid { grid-template-columns: 1fr; } .stat-cell { border-right: none; } }
   </style>
 </head>
@@ -31,18 +33,20 @@
     <section class="admin-card">
       <div class="admin-head">
         <div class="admin-title"><span class="live-dot"></span><span>Two Strangers BD · Admin Live Stats</span></div>
-        <button type="button" id="lockBtn" class="btn-outline hidden">Lock</button>
+        <button type="button" id="lockBtn" class="btn-admin-lock hidden">Lock</button>
       </div>
       <form id="pinForm" class="pin-body" autocomplete="off">
         <label for="pinInput" class="stat-label" style="text-align:center;">Enter Admin PIN</label>
         <input type="password" id="pinInput" class="pin-input" inputmode="numeric" placeholder="••••••••" required autofocus />
-        <button type="submit" class="btn-start-cta" style="height:44px;">Unlock Dashboard</button>
+        <button type="submit" class="btn-admin-unlock">Unlock Dashboard</button>
         <div id="pinError" class="pin-error"></div>
       </form>
       <div id="dashboardBody" class="hidden">
         <div class="stats-grid">
           <div class="stat-cell"><span class="stat-label">Real Online Users</span><span class="stat-value highlight" id="realOnline">0</span><span class="stat-sub">Live WebSocket connections</span></div>
           <div class="stat-cell"><span class="stat-label">Displayed Public Count</span><span class="stat-value" id="displayedOnline">0</span><span class="stat-sub">Shown to visitors (9.1k–25k / 20s)</span></div>
+          <div class="stat-cell"><span class="stat-label">Total Visits</span><span class="stat-value highlight" id="totalVisits">0</span><span class="stat-sub">All-time real visitors (bots excluded)</span></div>
+          <div class="stat-cell"><span class="stat-label">Today's Visits</span><span class="stat-value" id="todayVisits">0</span><span class="stat-sub">Unique visitors today: <strong id="todayUnique">0</strong></span></div>
           <div class="stat-cell"><span class="stat-label">Real Active Chats</span><span class="stat-value" id="activeRooms">0</span><span class="stat-sub"><span id="realChatting">0</span> users chatting</span></div>
           <div class="stat-cell"><span class="stat-label">Waiting Queue</span><span class="stat-value" id="waitingTotal">0</span><span class="stat-sub">BD: <strong id="waitingBD">0</strong> · Global: <strong id="waitingGlobal">0</strong></span></div>
           <div class="stat-cell"><span class="stat-label">Quiet Zone Bans</span><span class="stat-value" id="quietZoneActive">0</span><span class="stat-sub">Active temporary timeouts</span></div>
@@ -50,7 +54,7 @@
         </div>
         <div class="admin-foot">
           <span id="lastUpdated">Updating...</span>
-          <a href="/" style="color:var(--pine);text-decoration:none;">← Back to site</a>
+          <a href="/" style="color:var(--heading);text-decoration:none;">← Back to site</a>
         </div>
       </div>
     </section>
@@ -76,6 +80,9 @@
       function render(d) {
         document.getElementById('realOnline').textContent = d.realOnline.toLocaleString();
         document.getElementById('displayedOnline').textContent = d.displayedOnline.toLocaleString();
+        document.getElementById('totalVisits').textContent = (d.totalVisits || 0).toLocaleString();
+        document.getElementById('todayVisits').textContent = (d.todayVisits || 0).toLocaleString();
+        document.getElementById('todayUnique').textContent = (d.todayUnique || 0).toLocaleString();
         document.getElementById('activeRooms').textContent = d.activeRooms.toLocaleString();
         document.getElementById('realChatting').textContent = d.realChatting.toLocaleString();
         document.getElementById('waitingTotal').textContent = d.waitingTotal.toLocaleString();
