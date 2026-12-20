@@ -4,9 +4,24 @@
   "description": "Free anonymous 1-on-1 random text chat for Bangladesh and worldwide. No signup, zero chat history.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f5f2eb",
-  "theme_color": "#0f2e28",
+  "background_color": "#f3f7f5",
+  "theme_color": "#006b4f",
   "icons": [
+    {
+      "src": "/favicon-48.png",
+      "sizes": "48x48",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-96.png",
+      "sizes": "96x96",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
     {
       "src": "/favicon.svg",
       "sizes": "any",
