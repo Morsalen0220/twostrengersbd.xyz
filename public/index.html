@@ -98,7 +98,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=5" />
+  <link rel="stylesheet" href="/styles.css?v=6" />
   <link rel="preload" href="/socket.io/socket.io.js" as="script" />
   <!-- ADSENSE_HEAD -->
 </head>
@@ -194,6 +194,26 @@
           <span class="ad-label">Sponsored</span>
           <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/ad7589a62a084f61577174774f7a2a11"></script>
           <div id="container-ad7589a62a084f61577174774f7a2a11"></div>
+        </div>
+      </div>
+
+      <!-- Shared Responsive Slim Banner (728x90 Desktop / 320x50 Mobile, zero popups) -->
+      <div id="homeSlimBannerMount" class="slim-banner-mount">
+        <div id="sharedSlimBanner" class="slim-banner-card" aria-label="Advertisement">
+          <script>
+            (function () {
+              var isDesktop = window.innerWidth >= 768;
+              window.atOptions = isDesktop
+                ? { key: '4c7872c0341d291a5663613431ffe7af', format: 'iframe', height: 90, width: 728, params: {} }
+                : { key: 'e97909a097547689741481ec8de9fc75', format: 'iframe', height: 50, width: 320, params: {} };
+              var s = document.createElement('script');
+              s.setAttribute('data-cfasync', 'false');
+              s.src = isDesktop
+                ? 'https://bicea.org/22/4c7872c0341d291a5663613431ffe7af'
+                : 'https://bicea.org/22/e97909a097547689741481ec8de9fc75';
+              document.currentScript.parentNode.appendChild(s);
+            })();
+          </script>
         </div>
       </div>
 
@@ -325,6 +345,8 @@
   <!-- VIEW 3: FLOATING PILL CHAT ROOM -->
   <section id="chatView" class="chat-stage hidden">
     <div class="chat-main-viewport">
+    <!-- Slim Top Responsive Banner in Chat (320x50 mobile / 728x90 desktop) -->
+    <div id="chatSlimBannerMount" class="slim-banner-mount chat-slim-mount"></div>
     <!-- Floating Pill Header -->
     <header class="chat-top-pill">
       <div class="chat-peer-info">
@@ -483,6 +505,6 @@
   </div>
 
   <script src="/socket.io/socket.io.js"></script>
-  <script src="/app.js?v=3"></script>
+  <script src="/app.js?v=4"></script>
 </body>
 </html>
