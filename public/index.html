@@ -98,7 +98,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=6" />
+  <link rel="stylesheet" href="/styles.css?v=10" />
   <link rel="preload" href="/socket.io/socket.io.js" as="script" />
   <!-- ADSENSE_HEAD -->
 </head>
@@ -107,6 +107,14 @@
   <header class="top-floating" id="topFloating">
     <button type="button" class="float-btn" id="langToggle" title="Switch Language (EN / বাংলা)">
       <span id="langLabel">বাংলা</span>
+    </button>
+    <button type="button" class="float-icon-btn" id="topFriendsBtn" title="Your Friends" aria-label="Your Friends">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+        <circle cx="9" cy="7" r="4"></circle>
+        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+      </svg>
     </button>
     <button type="button" class="float-icon-btn" id="themeToggle" title="Toggle Dark/Light Mode" aria-label="Toggle Theme">
       <svg id="moonIcon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
@@ -135,57 +143,101 @@
   <!-- VIEW 1: LANDING CARD -->
   <main id="landingView" class="landing-stage">
     <div class="hero-center">
-      <div class="hero-card">
-        <div class="brand-stack">
-          <svg viewBox="0 0 64 42" width="52" height="34" aria-hidden="true">
-            <rect x="4" y="5" width="26" height="26" rx="10" fill="#006b4f" />
-            <rect x="24" y="10" width="26" height="26" rx="10" fill="#e03e52" stroke="var(--card-bg)" stroke-width="2.8" />
-          </svg>
-          <span class="brand-name">Two Strangers BD</span>
-        </div>
-
-        <h1 class="hero-title" data-i18n="heroTitle">Meet one random stranger.</h1>
-        <p class="hero-sub" data-i18n="heroSub">Text only. Zero signup.</p>
-
-        <div class="online-status">
-          <span class="live-dot"></span>
-          <strong id="onlineCount">—</strong>
-          <span data-i18n="strangersOnline">strangers online now</span>
-        </div>
-
-        <div class="cta-split">
-          <button type="button" class="btn-emerald-pill" id="goToSetupBtn" data-i18n="startChatting">Start chatting</button>
-          <button type="button" class="btn-emerald-circle" id="goToSetupArrowBtn" aria-label="Start chatting">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
+      <div class="hero-card hero-split">
+        <div class="hero-left">
+          <div class="brand-stack">
+            <svg viewBox="0 0 64 42" width="52" height="34" aria-hidden="true">
+              <rect x="4" y="5" width="26" height="26" rx="10" fill="#006b4f" />
+              <rect x="24" y="10" width="26" height="26" rx="10" fill="#e03e52" stroke="var(--card-bg)" stroke-width="2.8" />
             </svg>
-          </button>
+            <span class="brand-name">Two Strangers BD</span>
+          </div>
+
+          <h1 class="hero-title" data-i18n="heroTitle">Meet one random stranger.</h1>
+          <p class="hero-sub" data-i18n="heroSub">Text only. Zero signup.</p>
+
+          <div class="online-status">
+            <span class="live-dot"></span>
+            <strong id="onlineCount">—</strong>
+            <span data-i18n="strangersOnline">strangers online now</span>
+          </div>
+
+          <div class="cta-split">
+            <button type="button" class="btn-emerald-pill" id="goToSetupBtn" data-i18n="startChatting">Start chatting</button>
+            <button type="button" class="btn-emerald-circle" id="goToSetupArrowBtn" aria-label="Start chatting">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+
+          <div class="pill-badge-row">
+            <span class="mint-pill">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              <span data-i18n="zeroHistory">Private &amp; Ephemeral</span>
+            </span>
+          </div>
+
+          <div class="trust-checks">
+            <div class="check-row">
+              <span><i class="ck">✓</i> <span data-i18n="check1">No account needed</span></span>
+              <span><i class="ck">✓</i> <span data-i18n="check2">Temporary chats</span></span>
+            </div>
+            <div class="check-row">
+              <span><i class="ck">✓</i> <span data-i18n="check3">Auto-deleted on exit</span></span>
+            </div>
+          </div>
+
+          <p class="hero-footnote" data-i18n="heroFootnote">
+            Every chat vanishes as soon as you both leave. Reported sessions may be reviewed for community safety. Ages 18+ only.
+          </p>
         </div>
 
-        <div class="pill-badge-row">
-          <span class="mint-pill">
-            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        <!-- Desktop Visual: Animated Dotted World Map -->
+        <div class="hero-map-col" aria-hidden="true">
+          <div class="world-map-stage">
+            <svg class="world-map-svg" viewBox="0 0 420 260" fill="none">
+              <defs>
+                <pattern id="mapDots" x="0" y="0" width="9" height="9" patternUnits="userSpaceOnUse">
+                  <circle cx="2" cy="2" r="1.4" fill="var(--map-dot)" />
+                </pattern>
+              </defs>
+              <g fill="url(#mapDots)">
+                <path d="M24 58 C42 40, 86 38, 110 56 C126 68, 120 96, 102 108 C88 118, 72 115, 62 104 C44 102, 22 86, 24 58 Z" />
+                <path d="M98 132 C116 128, 134 148, 136 174 C138 202, 120 232, 102 230 C88 228, 86 196, 88 168 C90 148, 88 135, 98 132 Z" />
+                <path d="M174 46 C198 34, 246 38, 256 62 C262 78, 242 96, 218 96 C194 96, 168 82, 174 46 Z" />
+                <path d="M182 106 C206 100, 236 112, 244 142 C250 168, 234 214, 212 214 C192 214, 180 176, 176 144 C174 124, 170 110, 182 106 Z" />
+                <path d="M254 46 C296 34, 362 42, 386 72 C398 90, 386 124, 356 138 C326 150, 286 142, 262 122 C244 106, 238 56, 254 46 Z" />
+                <path d="M324 166 C348 158, 382 168, 386 192 C390 212, 366 226, 344 220 C324 214, 312 184, 324 166 Z" />
+              </g>
+              <path class="map-arc arc-1" d="M302 122 Q 204 42, 86 82" />
+              <path class="map-arc arc-2" d="M302 122 Q 254 58, 206 68" />
+              <path class="map-arc arc-3" d="M302 122 Q 332 92, 362 96" />
+              <path class="map-arc arc-4" d="M302 122 Q 326 154, 354 188" />
+              <circle cx="86" cy="82" r="3.5" fill="#e03e52" />
+              <circle cx="206" cy="68" r="3.5" fill="#e03e52" />
+              <circle cx="362" cy="96" r="3.5" fill="#e03e52" />
+              <circle cx="354" cy="188" r="3.5" fill="#e03e52" />
+              <circle class="hub-ring" cx="302" cy="122" r="10" fill="none" stroke="#006b4f" stroke-width="2" />
+              <circle cx="302" cy="122" r="4.8" fill="#006b4f" />
             </svg>
-            <span data-i18n="zeroHistory">Private &amp; Ephemeral</span>
-          </span>
-        </div>
 
-        <div class="trust-checks">
-          <div class="check-row">
-            <span><i class="ck">✓</i> <span data-i18n="check1">No account needed</span></span>
-            <span><i class="ck">✓</i> <span data-i18n="check2">Temporary chats</span></span>
-          </div>
-          <div class="check-row">
-            <span><i class="ck">✓</i> <span data-i18n="check3">Auto-deleted on exit</span></span>
+            <div class="map-float-pill map-pill-top">
+              <span class="live-dot-sm"></span>
+              <div>
+                <div class="mfp-title">Connected</div>
+                <div class="mfp-sub" id="livePairTicker">Dhaka ↔ London</div>
+              </div>
+            </div>
+
+            <div class="map-float-pill map-pill-left">Hi from Bangladesh 👋</div>
+            <div class="map-float-pill map-pill-bottom">🔒 Private · Text only</div>
           </div>
         </div>
-
-        <p class="hero-footnote" data-i18n="heroFootnote">
-          Every chat vanishes as soon as you both leave. Reported sessions may be reviewed for community safety. Ages 18+ only.
-        </p>
       </div>
 
       <!-- Shared High-CPM Adsterra Native Banner (smartly moves between Home, Setup & Chat bottom) -->
@@ -328,7 +380,21 @@
         </div>
       </div>
 
-      <!-- Start Chatting CTA (triggers 18+ popup before matching!) -->
+      <!-- Inline 18+ Confirmation Card (No Popup) -->
+      <div class="setup-card age-inline-card">
+        <label class="age-check-label">
+          <input type="checkbox" id="ageConfirmCheckbox" />
+          <span>
+            <span data-i18n="ageCheckText">I am <strong>18 or older</strong> and agree to the rules,</span>
+            <a href="/terms" target="_blank">Terms</a>
+            <span data-i18n="andWord">and</span>
+            <a href="/privacy" target="_blank">Privacy Policy</a>.
+          </span>
+        </label>
+        <p id="agePopupError" class="age-error hidden" data-i18n="ageError">Please check the box to confirm you are 18 or older.</p>
+      </div>
+
+      <!-- Start Chatting CTA -->
       <button type="button" class="btn-emerald-pill btn-full btn-with-arrow" id="startFromSetupBtn">
         <span data-i18n="startChatting">Start chatting</span>
         <svg class="btn-arrow-anim" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -368,8 +434,25 @@
         </div>
       </div>
 
-      <!-- 3-Dot Menu -->
-      <div class="menu-anchor">
+      <!-- Header Right Actions: Add Friend (unlocks after 1 message) + 3-Dot Menu -->
+      <div class="chat-header-actions">
+        <div class="friend-btn-anchor hidden" id="addFriendWrap">
+          <button type="button" class="add-friend-btn" id="addFriendBtn" title="Add friend" aria-label="Add friend">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="8.5" cy="7" r="4"></circle>
+              <line x1="20" y1="8" x2="20" y2="14"></line>
+              <line x1="23" y1="11" x2="17" y2="11"></line>
+            </svg>
+            <span class="friend-unlock-dot"></span>
+          </button>
+          <div class="friend-tooltip hidden" id="friendTooltip">
+            <strong>Friends unlocked</strong>
+            <span>Tap this icon whenever you feel ready. It stays here until the chat ends.</span>
+          </div>
+        </div>
+
+        <div class="menu-anchor">
         <button type="button" class="dots-btn" id="chatMenuBtn" aria-label="Chat menu" aria-expanded="false">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
             <circle cx="12" cy="5" r="2"></circle>
@@ -379,26 +462,29 @@
         </button>
 
         <div id="chatMenuDropdown" class="chat-dropdown hidden" role="menu">
+          <button type="button" class="drop-item" id="menuBackHome">
+            <span>🏠</span> <span data-i18n="backHome">Back to home</span>
+          </button>
           <button type="button" class="drop-item" id="menuEndChat">
             <span>↪</span> <span data-i18n="endChat">End chat</span>
           </button>
+          <button type="button" class="drop-item" id="menuSaveChat">
+            <span>🔖</span> <span data-i18n="saveChat">Save chat on this device</span>
+          </button>
+          <button type="button" class="drop-item" id="menuFriends">
+            <span>👥</span> <span data-i18n="friendsMenu">Friends</span>
+          </button>
+          <button type="button" class="drop-item" id="menuOpenSettings">
+            <span>⚙</span> <span data-i18n="settingsTitle">Settings</span>
+          </button>
+          <div class="drop-divider"></div>
           <button type="button" class="drop-item danger" id="menuReport">
             <span>⚑</span> <span data-i18n="reportStranger">Report stranger</span>
           </button>
           <button type="button" class="drop-item danger" id="menuBlock">
             <span>⊘</span> <span data-i18n="blockStranger">Block &amp; skip</span>
           </button>
-          <button type="button" class="drop-item" id="menuSaveChat">
-            <span>🔖</span> <span data-i18n="saveChat">Save chat (.txt)</span>
-          </button>
-          <div class="drop-divider"></div>
-          <button type="button" class="drop-item" id="menuSoundToggle">
-            <span id="menuSoundIcon">🔊</span> <span id="menuSoundLabel">Sound: on</span>
-          </button>
-          <div class="drop-item drop-switch-row" id="menuThemeRow">
-            <span>🌙 <span data-i18n="darkMode">Dark mode</span></span>
-            <span class="toggle-track" id="menuThemeSwitch"><span class="toggle-knob"></span></span>
-          </div>
+        </div>
         </div>
       </div>
     </header>
@@ -455,31 +541,7 @@
     <div id="chatNativeAdMount" class="native-ad-mount chat-ad-mount"></div>
   </section>
 
-  <!-- POPUP MODAL: 18+ Confirmation (shown when clicking Start chatting!) -->
-  <div id="agePopupModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="agePopupTitle">
-    <div class="modal-card">
-      <div class="modal-head">
-        <h2 id="agePopupTitle" data-i18n="agePopupTitle">Confirm you are 18+</h2>
-        <button type="button" class="modal-close-btn" id="closeAgePopupBtn" aria-label="Close">✕</button>
-      </div>
-      <div class="modal-body">
-        <label class="age-check-label">
-          <input type="checkbox" id="ageConfirmCheckbox" />
-          <span>
-            <span data-i18n="ageCheckText">I am <strong>18 or older</strong> and agree to the rules,</span>
-            <a href="/terms" target="_blank">Terms</a>
-            <span data-i18n="andWord">and</span>
-            <a href="/privacy" target="_blank">Privacy Policy</a>.
-          </span>
-        </label>
-        <p id="agePopupError" class="age-error hidden" data-i18n="ageError">Please check the box to confirm you are 18 or older.</p>
-      </div>
-      <div class="modal-foot">
-        <button type="button" class="btn-cancel-pill" id="cancelAgePopupBtn" data-i18n="cancel">Cancel</button>
-        <button type="button" class="btn-emerald-pill btn-modal-go" id="confirmAgeBtn" data-i18n="continueToChat">Start chatting</button>
-      </div>
-    </div>
-  </div>
+  <!-- Inline 18+ confirmation is on Setup (no popup) -->
 
   <!-- MODAL: Report Stranger -->
   <div id="reportModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
@@ -504,7 +566,122 @@
     </div>
   </div>
 
+  <!-- SETTINGS BOTTOM SHEET MODAL -->
+  <div id="settingsModal" class="sheet-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="settingsHeading">
+    <div class="sheet-card">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h2 id="settingsHeading" data-i18n="settingsTitle">Settings</h2>
+        <button type="button" class="modal-close-btn" id="closeSettingsBtn" aria-label="Close">✕</button>
+      </div>
+
+      <div class="theme-seg-row" role="radiogroup" aria-label="Theme">
+        <button type="button" class="theme-seg-btn" data-theme-choice="light">Light</button>
+        <button type="button" class="theme-seg-btn" data-theme-choice="dark">Dark</button>
+        <button type="button" class="theme-seg-btn" data-theme-choice="auto">Auto</button>
+      </div>
+
+      <div class="sheet-section-label">CHAT</div>
+      <div class="sheet-group">
+        <button type="button" class="sheet-row" id="sheetRegionRow">
+          <div class="sheet-row-left">
+            <span class="sheet-ico">🌐</span>
+            <div>
+              <div class="sheet-row-title">Who to meet</div>
+              <div class="sheet-row-sub">From your next chat</div>
+            </div>
+          </div>
+          <span class="sheet-row-val" id="sheetRegionVal">Worldwide ›</span>
+        </button>
+
+        <button type="button" class="sheet-row" id="sheetInterestsRow">
+          <div class="sheet-row-left">
+            <span class="sheet-ico">★</span>
+            <div>
+              <div class="sheet-row-title">Match by interests</div>
+            </div>
+          </div>
+          <span class="sheet-row-val" id="sheetInterestsVal">Off ›</span>
+        </button>
+
+        <div class="sheet-row" id="sheetSoundRow" role="button" tabindex="0">
+          <div class="sheet-row-left">
+            <span class="sheet-ico">🔊</span>
+            <div class="sheet-row-title">Sounds</div>
+          </div>
+          <span class="toggle-track" id="sheetSoundSwitch"><span class="toggle-knob"></span></span>
+        </div>
+      </div>
+
+      <div class="sheet-section-label">MORE</div>
+      <div class="sheet-group">
+        <button type="button" class="sheet-row" id="sheetSaveChatRow">
+          <div class="sheet-row-left">
+            <span class="sheet-ico">🔖</span>
+            <div>
+              <div class="sheet-row-title">Save current chat (.txt)</div>
+              <div class="sheet-row-sub">Only on this device</div>
+            </div>
+          </div>
+          <span class="sheet-row-val">›</span>
+        </button>
+        <a href="/guidelines" target="_blank" class="sheet-row sheet-link">
+          <div class="sheet-row-left">
+            <span class="sheet-ico">❓</span>
+            <div class="sheet-row-title">Help and safety</div>
+          </div>
+          <span class="sheet-row-val">›</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FRIENDS MODAL SHEET -->
+  <div id="friendsModal" class="sheet-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="friendsHeading">
+    <div class="sheet-card friends-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h2 id="friendsHeading">Your friends</h2>
+        <span class="friends-count-badge" id="friendsCountText">0 friends</span>
+      </div>
+
+      <div id="friendsListWrap" class="friends-list-wrap"></div>
+
+      <div id="friendsEmptyState" class="friends-empty">
+        <strong>No friends yet.</strong>
+        <p>Start a chat. After just 1 message, tap the <strong>👤+</strong> icon in the header to send a friend request. When they accept, they show up here so you can chat again anytime.</p>
+        <p class="friends-sub-note">Your friends are saved in this browser. Clearing browser data removes them—save your backup code below to restore them anytime.</p>
+      </div>
+
+      <div class="backup-box">
+        <div class="backup-title">▼ Keep your friends safe: backup code</div>
+        <p class="backup-desc">Save this code somewhere private. On another device or browser, enter it below and tap <strong>Use code</strong> to restore your identity.</p>
+        <div class="backup-code-box" id="myBackupCode">----</div>
+        <button type="button" class="btn-copy-code" id="copyBackupCodeBtn">Copy code</button>
+        <div class="backup-warn">
+          <strong>Never share this code with anyone, not even with us.</strong> Anyone with this code can chat as you.
+        </div>
+        <div class="backup-restore-label">I have a code</div>
+        <div class="backup-restore-row">
+          <input type="text" id="restoreCodeInput" placeholder="XXXX-XXXX-XXXX-XXXX" maxlength="32" autocomplete="off" />
+          <button type="button" class="btn-use-code" id="useBackupCodeBtn">Use code</button>
+        </div>
+      </div>
+
+      <button type="button" class="btn-soft-pill" id="closeFriendsBtn">Close</button>
+    </div>
+  </div>
+
+  <!-- DIRECT FRIEND CHAT INVITE TOAST -->
+  <div id="friendInviteToast" class="friend-invite-toast hidden" role="alert">
+    <div class="fit-text" id="friendInviteText">Your friend wants to chat!</div>
+    <div class="fit-actions">
+      <button type="button" class="btn-fit-decline" id="declineFriendInviteBtn">Later</button>
+      <button type="button" class="btn-fit-accept" id="acceptFriendInviteBtn">Join chat</button>
+    </div>
+  </div>
+
   <script src="/socket.io/socket.io.js"></script>
-  <script src="/app.js?v=4"></script>
+  <script src="/app.js?v=9"></script>
 </body>
 </html>
