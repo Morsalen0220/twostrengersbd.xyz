@@ -1171,7 +1171,6 @@ body {
 .slim-banner-card {
   width: 100%;
   max-width: 740px;
-  min-height: 54px;
   display: flex;
   justify-content: center;
   align-items: center;

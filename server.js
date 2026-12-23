@@ -337,7 +337,7 @@ function getClientCountry(socket) {
   if (raw && raw.length === 2 && raw !== 'XX' && raw !== 'T1') {
     try {
       const name = regionNameDisplay.of(raw);
-      if (name) return `${countryCodeToFlag(raw)} ${name}`;
+      if (name) return name;
     } catch {
       return raw;
     }
@@ -361,7 +361,7 @@ function hydrateCountryByIp(socketId, ip) {
     .then((d) => {
       if (!d || !d.success || !d.country_code) return;
       const code = String(d.country_code).toUpperCase();
-      const label = `${countryCodeToFlag(code)} ${d.country || regionNameDisplay.of(code) || code}`;
+      const label = d.country || regionNameDisplay.of(code) || code;
       if (ipCountryCache.size >= 10000) {
         const firstKey = ipCountryCache.keys().next().value;
         ipCountryCache.delete(firstKey);
