@@ -4,8 +4,9 @@
     upgrade: true,
     reconnection: true,
     reconnectionAttempts: Infinity,
-    reconnectionDelay: 600,
-    reconnectionDelayMax: 3000
+    reconnectionDelay: 2500,
+    reconnectionDelayMax: 12000,
+    randomizationFactor: 0.5
   });
   let currentRoomId = null;
 
@@ -787,6 +788,13 @@
     if (chatState !== 'lobby') {
       chatState = 'lobby';
       showScreen('landing');
+    }
+  });
+
+  socket.on('admin_announcement', (data = {}) => {
+    if (!data || !data.message) return;
+    if (chatState === 'connected' || chatState === 'disconnected') {
+      appendSystemMessage(`📢 Notice: ${data.message}`, 'accent');
     }
   });
 
