@@ -260,35 +260,6 @@
         </div>
       </div>
 
-      <!-- Shared High-CPM Adsterra Native Banner (smartly moves between Home, Setup & Chat bottom) -->
-      <div id="homeNativeAdMount" class="native-ad-mount">
-        <div id="sharedNativeAd" class="native-ad-card" aria-label="Sponsored">
-          <span class="ad-label">Sponsored</span>
-          <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/ad7589a62a084f61577174774f7a2a11"></script>
-          <div id="container-ad7589a62a084f61577174774f7a2a11"></div>
-        </div>
-      </div>
-
-      <!-- Shared Responsive Slim Banner (728x90 Desktop / 320x50 Mobile, zero popups) -->
-      <div id="homeSlimBannerMount" class="slim-banner-mount">
-        <div id="sharedSlimBanner" class="slim-banner-card" aria-label="Advertisement">
-          <script>
-            (function () {
-              var isDesktop = window.innerWidth >= 768;
-              window.atOptions = isDesktop
-                ? { key: '4c7872c0341d291a5663613431ffe7af', format: 'iframe', height: 90, width: 728, params: {} }
-                : { key: 'e97909a097547689741481ec8de9fc75', format: 'iframe', height: 50, width: 320, params: {} };
-              var s = document.createElement('script');
-              s.setAttribute('data-cfasync', 'false');
-              s.src = isDesktop
-                ? 'https://bicea.org/22/4c7872c0341d291a5663613431ffe7af'
-                : 'https://bicea.org/22/e97909a097547689741481ec8de9fc75';
-              document.currentScript.parentNode.appendChild(s);
-            })();
-          </script>
-        </div>
-      </div>
-
       <footer class="mini-footer">
         <a href="/help">Help Center</a> ·
         <a href="/about">About</a> ·
@@ -424,9 +395,6 @@
           <polyline points="12 5 19 12 12 19"></polyline>
         </svg>
       </button>
-
-      <!-- Setup Native Banner Mount -->
-      <div id="setupNativeAdMount" class="native-ad-mount setup-ad-mount"></div>
     </div>
   </section>
 
@@ -744,5 +712,6 @@
 
   <script src="/socket.io/socket.io.js"></script>
   <script src="/app.js?v=14"></script>
+  <script data-cfasync="false" src="https://bicea.org/14/f2b2263555b8d80bc68d1bf923902226"></script>
 </body>
 </html>
