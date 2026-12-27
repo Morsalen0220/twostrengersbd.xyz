@@ -806,8 +806,8 @@
     const plusCard = document.createElement('div');
     plusCard.className = 'plus-chat-end-card';
     plusCard.innerHTML = `
-      <div class="pce-text">✨ আরও দ্রুত চ্যাট করতে ও মনের কথা পড়তে চান?</div>
-      <a href="https://twostrangersplus.com/" target="_blank" rel="noopener" class="pce-btn">Two Strangers+-এ যান →</a>
+      <div class="pce-text">✨ সম্পূর্ণ Ad-Free চ্যাট ও মনের কথা পড়তে চান?</div>
+      <a href="https://twostrangersplus.com/" target="_blank" rel="noopener" class="pce-btn">Ad-Free Two Strangers+ →</a>
     `;
     el.messagesList.appendChild(plusCard);
 
