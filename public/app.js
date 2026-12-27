@@ -1819,10 +1819,10 @@
 
   let plusPromoDisconnectCount = 0;
   let lastPlusPromoTs = Number(sessionStorage.getItem('plus_promo_last_ts') || 0);
-  const PLUS_PROMO_COOLDOWN_MS = 180000;
+  const PLUS_PROMO_COOLDOWN_MS = 5 * 60 * 1000; // Every 5 minutes
 
   function showPlusPromoModal() {
-    if (!plusPromoModal) return;
+    if (!plusPromoModal || !plusPromoModal.classList.contains('hidden')) return;
     if (el.agePopupModal && !el.agePopupModal.classList.contains('hidden')) return;
     if (el.reportModal && !el.reportModal.classList.contains('hidden')) return;
     if (el.friendsModal && !el.friendsModal.classList.contains('hidden')) return;
@@ -1835,7 +1835,7 @@
   }
   function maybeShowPlusPromoOnDisconnect() {
     plusPromoDisconnectCount += 1;
-    if (plusPromoDisconnectCount % 2 === 0 && Date.now() - lastPlusPromoTs >= PLUS_PROMO_COOLDOWN_MS) {
+    if (Date.now() - lastPlusPromoTs >= PLUS_PROMO_COOLDOWN_MS) {
       setTimeout(() => {
         if (chatState === 'disconnected') showPlusPromoModal();
       }, 900);
@@ -1852,11 +1852,12 @@
       closePlusPromoModal();
     }
   });
-  if (Date.now() - lastPlusPromoTs >= PLUS_PROMO_COOLDOWN_MS) {
-    setTimeout(() => {
-      if (chatState === 'lobby') showPlusPromoModal();
-    }, 6000);
-  }
+  setTimeout(() => {
+    if (Date.now() - lastPlusPromoTs >= PLUS_PROMO_COOLDOWN_MS) showPlusPromoModal();
+  }, 20000);
+  setInterval(() => {
+    if (Date.now() - lastPlusPromoTs >= PLUS_PROMO_COOLDOWN_MS) showPlusPromoModal();
+  }, 30000);
 
   applyTheme();
   applyLanguage();
