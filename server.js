@@ -190,8 +190,33 @@ const VISITS_FILE = resolveVisitsFile('xyz-visits.json');
 const ADMIN_PIN_FILE = resolveVisitsFile('xyz-admin-pin.json');
 const REPORTS_FILE = resolveVisitsFile('xyz-reports.json');
 const POLL_FILE = resolveVisitsFile('xyz-poll.json');
+const ADS_CONFIG_FILE = resolveVisitsFile('xyz-ads.json');
+const SOCIAL_BAR_SCRIPT_SRC = 'https://bicea.org/14/f2b2263555b8d80bc68d1bf923902226';
 const MAX_MANUAL_REPORTS = 2000;
 const MAX_AUTO_REPORTS = 1000;
+
+let adConfig = { socialBarEnabled: true };
+try {
+  if (fs.existsSync(ADS_CONFIG_FILE)) {
+    const savedAds = JSON.parse(fs.readFileSync(ADS_CONFIG_FILE, 'utf8'));
+    if (savedAds && typeof savedAds.socialBarEnabled === 'boolean') {
+      adConfig.socialBarEnabled = savedAds.socialBarEnabled;
+    }
+  }
+} catch {}
+
+function saveAdConfigToDisk() {
+  try {
+    fs.writeFileSync(
+      ADS_CONFIG_FILE,
+      JSON.stringify({
+        socialBarEnabled: adConfig.socialBarEnabled,
+        updatedAt: Date.now()
+      }),
+      'utf8'
+    );
+  } catch {}
+}
 
 let activePoll = null;
 const pollVoters = new Set();
@@ -453,7 +478,8 @@ app.get('/api/admin/stats', (req, res) => {
     openAutoFlagsCount,
     uptimeSeconds: Math.floor(process.uptime()),
     memoryMB: Math.round(process.memoryUsage().rss / (1024 * 1024)),
-    poll: getPublicPollPayload()
+    poll: getPublicPollPayload(),
+    socialBarEnabled: adConfig.socialBarEnabled
   });
 });
 
@@ -738,6 +764,21 @@ app.post('/api/admin/poll/close', (req, res) => {
     io.emit('poll_closed', { id: activePoll.id });
   }
   return res.json({ ok: true, poll: getPublicPollPayload() });
+});
+
+app.get('/api/ads-config', (_req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  return res.json({
+    socialBarEnabled: Boolean(adConfig.socialBarEnabled),
+    socialBarSrc: adConfig.socialBarEnabled ? SOCIAL_BAR_SCRIPT_SRC : ''
+  });
+});
+
+app.post('/api/admin/ads/social-bar', (req, res) => {
+  if (!requireAdminPin(req, res)) return;
+  adConfig.socialBarEnabled = Boolean(req.body && req.body.enabled);
+  saveAdConfigToDisk();
+  return res.json({ ok: true, socialBarEnabled: adConfig.socialBarEnabled });
 });
 
 app.get('/ads.txt', (_req, res) => {

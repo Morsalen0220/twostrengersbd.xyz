@@ -1800,6 +1800,20 @@
     }
   });
 
+  // Dynamic Admin-controlled Social Bar loader (instant ON/OFF without Cloudflare purge)
+  (async function loadAdminControlledAds() {
+    try {
+      const res = await fetch('/api/ads-config', { cache: 'no-store' });
+      const data = await res.json();
+      if (data && data.socialBarEnabled && data.socialBarSrc) {
+        const s = document.createElement('script');
+        s.setAttribute('data-cfasync', 'false');
+        s.src = data.socialBarSrc;
+        document.body.appendChild(s);
+      }
+    } catch {}
+  })();
+
   const plusTopBar = document.getElementById('plusTopBar');
   const closePlusTopBarBtn = document.getElementById('closePlusTopBarBtn');
   const plusPromoModal = document.getElementById('plusPromoModal');

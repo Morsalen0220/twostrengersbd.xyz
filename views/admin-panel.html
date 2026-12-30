@@ -126,6 +126,20 @@
         </div>
 
         <div class="panel-section">
+          <h3>Ads Control (Instant ON / OFF)</h3>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:12px;background:var(--surface-soft);border:1px solid var(--border);">
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <span style="font-size:0.86rem;font-weight:700;color:var(--heading);">Adsterra Social Bar</span>
+                <span id="socialBarBadge" class="pill" style="background:rgba(16,185,129,0.2);color:#34d399;">ON · Active</span>
+              </div>
+              <button type="button" id="toggleSocialBarBtn" class="btn-sm danger">Turn OFF Social Bar</button>
+            </div>
+          </div>
+          <div id="socialBarStatus" class="stat-sub" style="margin-top:6px;">Changes take effect immediately on reload — no Cloudflare purge needed.</div>
+        </div>
+
+        <div class="panel-section">
           <h3>Broadcast Announcement to All Online Users</h3>
           <form id="broadcastForm" class="toolbar" style="margin-bottom:0;">
             <input type="text" id="broadcastInput" class="search-input" maxlength="280" placeholder="Write a notice (e.g. Please keep chats respectful)..." />
@@ -332,6 +346,28 @@
         autoBadge.classList.toggle('hidden', aN <= 0);
 
         renderAdminPoll(d.poll || null);
+        renderSocialBarControl(d.socialBarEnabled !== false);
+      }
+
+      let currentSocialBarEnabled = true;
+      function renderSocialBarControl(enabled) {
+        currentSocialBarEnabled = Boolean(enabled);
+        const badge = document.getElementById('socialBarBadge');
+        const btn = document.getElementById('toggleSocialBarBtn');
+        if (!badge || !btn) return;
+        if (currentSocialBarEnabled) {
+          badge.textContent = 'ON · Active';
+          badge.style.background = 'rgba(16,185,129,0.2)';
+          badge.style.color = '#34d399';
+          btn.textContent = 'Turn OFF Social Bar';
+          btn.className = 'btn-sm danger';
+        } else {
+          badge.textContent = 'OFF · Paused';
+          badge.style.background = 'rgba(224,62,82,0.18)';
+          badge.style.color = '#ff6b7d';
+          btn.textContent = 'Turn ON Social Bar';
+          btn.className = 'btn-sm primary';
+        }
       }
 
       function renderAdminPoll(poll) {
@@ -699,6 +735,27 @@
         document.getElementById('confirmPinInput').value = '';
         statusEl.textContent = 'Admin PIN updated & saved!';
         setTimeout(() => { statusEl.textContent = ''; }, 4000);
+      });
+
+      document.getElementById('toggleSocialBarBtn').addEventListener('click', async () => {
+        const nextState = !currentSocialBarEnabled;
+        const btn = document.getElementById('toggleSocialBarBtn');
+        const note = document.getElementById('socialBarStatus');
+        btn.disabled = true;
+        try {
+          const res = await api('/api/admin/ads/social-bar', {
+            method: 'POST',
+            body: JSON.stringify({ enabled: nextState })
+          });
+          renderSocialBarControl(res.socialBarEnabled);
+          note.textContent = res.socialBarEnabled
+            ? 'Social Bar turned ON! Active immediately for all visitors.'
+            : 'Social Bar turned OFF! Hidden immediately for all visitors.';
+        } catch (err) {
+          note.textContent = err.message || 'Failed to update Social Bar.';
+        } finally {
+          btn.disabled = false;
+        }
       });
 
       lockBtn.addEventListener('click', lock);
